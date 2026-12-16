@@ -1,26 +1,74 @@
 title: Help: adding your accounts to Sol-Glo
-description: How to add Gmail, Google Workspace, Outlook.com, Yahoo and IMAP accounts to Sol-Glo.
+description: How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo.
 path: /help/
+draft: yes
 
 <section class="card">
 <p class="eyebrow">Help</p>
 <h1>Adding your accounts</h1>
-<p class="placeholder"><strong>Placeholder.</strong> SOL writes this page's text; the words here only show the layout.</p>
+<p class="lead">Open Sol-Glo's Settings, choose Accounts, then Add account. Pick the kind of account below.</p>
+<p>Jump to: <a href="#gmail">Gmail and Google Workspace</a> · <a href="#outlook">Outlook.com and Hotmail</a> · <a href="#yahoo">Yahoo</a> · <a href="#imap">Other mail (IMAP)</a> · <a href="#pop3">POP3</a></p>
 </section>
+
 <section class="card" id="gmail">
 <h2>Gmail and Google Workspace</h2>
-<p>In Sol-Glo, open Settings > Accounts and choose Add account. Sign in with Google in your browser, then come back to Sol-Glo.</p>
+<ol class="steps">
+<li>Choose <strong>Google</strong>. Your web browser opens Google's sign-in page.</li>
+<li>Sign in as usual, and allow Sol-Glo to read, organize and send your mail.</li>
+<li>Go back to Sol-Glo. Your mail starts to arrive.</li>
+</ol>
+<p class="soft">While Google is still reviewing Sol-Glo, its page may say the app isn't verified. To go on, choose <strong>Advanced</strong>, then continue to Sol-Glo. At work, your Google Workspace administrator can mark Sol-Glo as trusted for everyone.</p>
 </section>
+
 <section class="card" id="outlook">
 <h2>Outlook.com and Hotmail</h2>
-<p class="placeholder"><strong>Placeholder.</strong> SOL's steps for Outlook.com go here.</p>
+<ol class="steps">
+<li>Choose <strong>Outlook.com</strong>. Your web browser opens Microsoft's sign-in page.</li>
+<li>Sign in with your password and, if you use one, your two-step code.</li>
+<li>Allow Sol-Glo to read and send your mail. Microsoft may mark Sol-Glo as <em>unverified</em> for now; you can still accept.</li>
+<li>Go back to Sol-Glo. You won't need to sign in again.</li>
+</ol>
+<p class="soft">If Sol-Glo says it can't reach your mail, IMAP may be turned off for your mailbox. In Outlook.com, open Settings &gt; Mail &gt; Forwarding and IMAP, and turn on letting devices and apps use IMAP. Work mailboxes on Microsoft 365 work the same way, where their administrator allows it.</p>
 </section>
+
 <section class="card" id="yahoo">
-<h2>Yahoo Mail: an app password</h2>
-<p>Yahoo lets other email apps in with an <em>app password</em>, made in your Yahoo account's security settings. You type it into Sol-Glo in place of your usual password.</p>
-<p class="placeholder"><strong>Placeholder.</strong> SOL's step-by-step guide for Yahoo app passwords goes here.</p>
+<h2>Yahoo Mail: use an app password</h2>
+<p>Yahoo lets other email apps in with an <em>app password</em>: a separate password made for Sol-Glo alone. You never give Sol-Glo your usual Yahoo password.</p>
+<ol class="steps">
+<li>Sign in to Yahoo in your web browser, open your account's <strong>Account security</strong> page, and choose to generate an app password.</li>
+<li>Name it <strong>Sol-Glo</strong> and create it. Yahoo shows the password once: copy it.</li>
+<li>In Sol-Glo, choose <strong>Other email (Yahoo, IMAP, POP3)</strong>, type your Yahoo address, and paste the app password.</li>
+</ol>
+<p class="soft">To stop Sol-Glo's access later, delete that app password on the same Yahoo page.</p>
 </section>
+
 <section class="card" id="imap">
 <h2>Other mail (IMAP)</h2>
-<p class="placeholder"><strong>Placeholder.</strong> SOL's IMAP guide goes here: the server names, ports and security settings to ask your provider for.</p>
+<p>For any other provider that offers IMAP, choose <strong>Other email (Yahoo, IMAP, POP3)</strong>, then type your address and password. If Sol-Glo doesn't find the servers by itself, your provider's help pages list them. These are the usual settings:</p>
+<table class="servers">
+<thead><tr><th scope="col">For</th><th scope="col">Server</th><th scope="col">Port and security</th></tr></thead>
+<tbody>
+<tr><td>Reading mail (IMAP)</td><td>often <code>imap.</code> + your provider's domain</td><td>993, SSL/TLS</td></tr>
+<tr><td>Sending mail (SMTP)</td><td>often <code>smtp.</code> + your provider's domain</td><td>465, SSL/TLS (or 587, STARTTLS)</td></tr>
+</tbody>
+</table>
+<p class="soft">With IMAP, your folders appear in Sol-Glo, and what you send is also saved in the provider's Sent folder. A Gmail address always uses <a href="#gmail">Google sign-in</a> instead, for labels and search.</p>
+</section>
+
+<section class="card" id="pop3">
+<h2>POP3</h2>
+<p>Use POP3 only if your provider has no IMAP. Sol-Glo downloads your mail to your PC, and keeps a copy on the server unless you turn that off. There are no folders, and mail you send is kept on your PC.</p>
+<table class="servers">
+<thead><tr><th scope="col">For</th><th scope="col">Port and security</th></tr></thead>
+<tbody>
+<tr><td>Reading mail (POP3)</td><td>995, SSL/TLS</td></tr>
+<tr><td>Sending mail (SMTP)</td><td>465, SSL/TLS (or 587, STARTTLS)</td></tr>
+</tbody>
+</table>
+<p class="soft">Because your PC may hold the only copy of POP3 mail, removing a POP3 account asks first whether to keep its mail on your PC.</p>
+</section>
+
+<section class="card">
+<h2>Still stuck?</h2>
+<p>Write to <a href="mailto:support@sol-glo.app">support@sol-glo.app</a>. If Sol-Glo shows an error, Settings &gt; About &gt; Copy diagnostics copies a short report you can paste into your mail. It holds no addresses or mail.</p>
 </section>

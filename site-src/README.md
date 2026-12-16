@@ -11,8 +11,9 @@ Open Font License; see the OFL files beside them).
   (the colors and glass of the app's main-window mockup).
 - Then run `python site-src/build.py`, which writes `docs/`. It refuses a page with a script, a frame, an event handler
   or a file from another site.
-- Every **Placeholder** box (amber, dashed) marks text SOL still writes: the home and download wording, the help guides
-  for Outlook.com, Yahoo app passwords and IMAP, the privacy policy, the terms (the EULA) and the contact page.
+- Every page not yet approved has `draft: yes` in its header, which shows the amber **Draft** banner. Mark approves
+  the privacy policy and the terms before they go live; then remove `draft: yes` and rebuild.
+- The download page shows "Coming soon" until the first release; its comment says what to swap.
 
 ## Going live (when Mark says DNS is set)
 

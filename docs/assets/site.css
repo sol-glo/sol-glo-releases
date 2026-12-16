@@ -104,6 +104,20 @@ p, li { color: var(--text-mid); }
 }
 .placeholder strong { color: var(--amber); }
 
+/* Not yet approved: shown on every draft page until Mark approves it. */
+.draft {
+  margin: 0 0 16px; padding: 12px 18px; border-radius: 14px; border: 1px solid var(--amber);
+  background: rgba(246, 184, 96, 0.12); color: #FFE0AE; font-size: 14px;
+}
+.draft strong { color: var(--amber); }
+figure { margin: 0; }
+figcaption { margin-top: 10px; color: var(--text-soft); font-size: 14px; text-align: center; }
+.steps li { margin-bottom: 8px; }
+table.servers { border-collapse: collapse; width: 100%; font-size: 15px; }
+table.servers th, table.servers td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--edge); color: var(--text-mid); }
+table.servers th { color: var(--text); font-weight: 600; }
+.updated { color: var(--text-dim); font-size: 14px; }
+
 /* Footer */
 .foot { padding: 0 0 32px; }
 .foot .bar { flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--text-soft); }

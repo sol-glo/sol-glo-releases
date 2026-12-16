@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Download Sol-Glo for Windows</title>
-<meta name="description" content="Download the free Sol-Glo email app for Windows 10 and 11.">
+<meta name="description" content="Download Sol-Glo, the free email app for Windows 10 and 11.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -43,24 +43,37 @@
 </div>
 </header>
 <main id="main" class="wrap">
+<p class="draft" role="note"><strong>Draft.</strong> This page is not final and has not been approved. Nothing on it is a promise until it is.</p>
 <section class="card hero">
 <p class="eyebrow">Download</p>
 <h1>Sol-Glo for Windows</h1>
-<p class="lead">For Windows 10 and 11, 64-bit. Free. It installs for you alone, with no administrator rights needed, and keeps itself up to date.</p>
+<p class="lead">For Windows 10 and 11, 64-bit. Free.</p>
+<!-- Before the first release: the "coming soon" block below. When the first release is published, delete it and
+     uncomment the download block (the button gets the newest version from GitHub by itself after that). -->
+<p class="placeholder"><strong>Coming soon.</strong> The first version is being tested now. Come back shortly, or <a href="/contact/">write to us</a> to hear when it's ready.</p>
+<!--
 <div class="actions">
 <a class="btn" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download the installer</a>
-<a class="btn quiet" href="https://github.com/sol-glo/sol-glo-releases/releases">All versions and release notes</a>
+<a class="btn quiet" href="https://github.com/sol-glo/sol-glo-releases/releases">All versions and what's new</a>
 </div>
+-->
 </section>
-<p class="placeholder"><strong>Placeholder.</strong> SOL writes this page's text; the words here only show the layout.</p>
 <section class="card">
 <h2>Installing</h2>
-<ol>
-<li>Open <strong>SolGlo-win-Setup.exe</strong>.</li>
-<li>Windows may say it protected your PC, because Sol-Glo is new and not yet signed. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
-<li>Sol-Glo opens when it is installed. Add your first account from Settings.</li>
+<ol class="steps">
+<li>Open <strong>SolGlo-win-Setup.exe</strong>. Sol-Glo installs for you alone, with no administrator password, and opens when it's done.</li>
+<li>Windows may say it <em>protected your PC</em>. That's because Sol-Glo is new and not yet signed with a certificate. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+<li>Add your first account in Sol-Glo's Settings. The <a href="/help/">help page</a> has the steps for each kind of account.</li>
 </ol>
-<p class="soft">Sol-Glo keeps your settings and mail in your own Windows profile. Uninstalling it from Windows Settings > Apps removes the app.</p>
+</section>
+<section class="card">
+<h2>Updates</h2>
+<p>Sol-Glo checks for a new version when it starts and once a day, and you can check any time in Settings &gt; About. A new version downloads quietly and installs the next time you restart Sol-Glo, never while you're working. You can turn the automatic check off in Settings &gt; About.</p>
+<p>Before installing anything, Sol-Glo checks that it really came from us: every version is signed, and Sol-Glo refuses one that isn't.</p>
+</section>
+<section class="card">
+<h2>Uninstalling</h2>
+<p>Uninstall Sol-Glo from Windows Settings &gt; Apps. Your settings and the copy of your mail are kept in <code>%LOCALAPPDATA%\Sol-Glo</code> in case you install it again; delete that folder to remove them too.</p>
 </section>
 </main>
 <footer class="foot">
