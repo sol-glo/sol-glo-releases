@@ -1,0 +1,122 @@
+/* sol-glo.app: the look of docs/mockups/source/Main.dc.html in the app's repository (the dark aurora ground, glass
+   cards, teal and amber). Self-hosted fonts, no scripts, no third-party requests. */
+@font-face { font-family: Inter; font-weight: 400; font-display: swap; src: url(/fonts/Inter-Regular.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 500; font-display: swap; src: url(/fonts/Inter-Medium.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 600; font-display: swap; src: url(/fonts/Inter-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Inter; font-weight: 700; font-display: swap; src: url(/fonts/Inter-Bold.woff2) format("woff2"); }
+@font-face { font-family: Sora; font-weight: 100 800; font-display: swap; src: url(/fonts/Sora-Variable.woff2) format("woff2"); }
+
+:root {
+  --ground: #070B14;
+  --glass: rgba(13, 20, 36, 0.70);
+  --glass-deep: rgba(22, 32, 51, 0.85);
+  --edge: rgba(255, 255, 255, 0.08);
+  --text: #E8EEF7;
+  --text-mid: #C9D4E5;
+  --text-soft: #A3B1C6;
+  --text-dim: #8E9CB3;
+  --teal: #5EE0D2;
+  --teal-hover: #9DF0E6;
+  --teal-deep: #12403D;
+  --teal-ink: #E8FFFB;
+  --amber: #F6B860;
+  --amber-ink: #2A1A00;
+  --rule: #34425C;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ground); color-scheme: dark; }
+body {
+  margin: 0; min-height: 100vh; color: var(--text); background: var(--ground);
+  font: 16px/1.6 Inter, system-ui, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--teal); }
+a:hover { color: var(--teal-hover); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 6px; }
+
+/* The aurora: one static picture behind everything (drawn once, never animated). */
+.aurora { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 10; padding: 8px 14px; background: var(--teal-deep); color: var(--teal-ink); border-radius: 10px; }
+
+.wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+
+/* Header */
+.top { position: sticky; top: 0; z-index: 5; padding: 16px 0; }
+.bar {
+  display: flex; align-items: center; gap: 24px; padding: 12px 20px; border-radius: 20px;
+  background: var(--glass); border: 1px solid var(--edge);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; margin-right: auto; }
+.brand span { font: 700 20px/1 Sora, Inter, sans-serif; letter-spacing: 0.2px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav a { display: block; padding: 8px 12px; border-radius: 12px; color: var(--text-mid); text-decoration: none; font-weight: 500; font-size: 15px; }
+.nav a:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+.nav a[aria-current="page"] { background: rgba(94, 224, 210, 0.14); color: var(--teal-ink); font-weight: 600; }
+
+/* Cards and type */
+main { padding: 24px 0 48px; }
+.card {
+  padding: 32px; border-radius: 20px; margin: 0 0 16px;
+  background: var(--glass); border: 1px solid var(--edge);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.card.deep { background: var(--glass-deep); }
+h1, h2, h3 { font-family: Sora, Inter, sans-serif; font-weight: 700; line-height: 1.2; margin: 0 0 12px; }
+h1 { font-size: clamp(32px, 5vw, 52px); letter-spacing: -0.5px; }
+h2 { font-size: 26px; margin-top: 8px; }
+h3 { font-size: 19px; }
+p, li { color: var(--text-mid); }
+.lead { font-size: 19px; color: var(--text-mid); max-width: 44em; }
+.soft { color: var(--text-soft); font-size: 14px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-dim); margin: 0 0 8px; }
+
+.hero { padding: 56px 40px; }
+.hero h1 .glow { color: var(--teal); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+/* Buttons: the app's Compose button (teal) and a quiet one. */
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 22px; border-radius: 14px;
+  font-weight: 600; font-size: 15px; text-decoration: none;
+  border: 1px solid rgba(94, 224, 210, 0.55); background: var(--teal-deep); color: var(--teal-ink);
+  box-shadow: 0 0 24px rgba(94, 224, 210, 0.25);
+}
+.btn:hover { color: var(--teal-ink); border-color: var(--teal); }
+.btn.quiet { background: rgba(255, 255, 255, 0.04); border-color: #4A5A78; color: var(--text); box-shadow: none; }
+
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-bottom: 16px; }
+.grid .card { margin: 0; padding: 24px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 10px; background: var(--teal); }
+.dot.amber { background: var(--amber); }
+.dot.violet { background: #A78BFA; }
+.dot.blue { background: #7DA2E8; }
+
+.shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--edge); }
+
+/* Where SOL's words go. Plain to see, so nothing ships by mistake. */
+.placeholder {
+  padding: 14px 18px; border-radius: 14px; border: 1px dashed var(--amber);
+  background: rgba(246, 184, 96, 0.08); color: #FFE0AE; font-size: 14px;
+}
+.placeholder strong { color: var(--amber); }
+
+/* Footer */
+.foot { padding: 0 0 32px; }
+.foot .bar { flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--text-soft); }
+.foot a { color: var(--text-soft); text-decoration: none; }
+.foot a:hover { color: var(--text); }
+.foot .copy { margin-right: auto; }
+
+@media (max-width: 720px) {
+  .top { position: static; }
+  .bar { flex-wrap: wrap; gap: 10px; }
+  .hero { padding: 36px 24px; }
+  .card { padding: 24px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bar, .card { background: #0D1424; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
