@@ -39,7 +39,6 @@ draft: yes
 <li><strong>A sender's own servers, only if you allow pictures</strong> in a message. Pictures are held back until you choose to show them, by default for each sender. When you show them, Sol-Glo fetches them directly, without cookies, and without telling the server which message they came from. The sender's server can still see that the pictures were loaded, as with any email app.</li>
 <li><strong>A sender's unsubscribe address, only when you choose Unsubscribe</strong> on their mail.</li>
 <li><strong>Your computer's name lookup (DNS),</strong> when you add an account, to see whether its domain's mail is run by Google. Only the domain is looked up, never your address.</li>
-<li><strong>Microsoft Edge WebView2,</strong> the part of Windows that Sol-Glo uses to show and write HTML mail. It is Microsoft's, and Microsoft's settings and <a href="https://privacy.microsoft.com/privacystatement">privacy statement</a> cover what it does on its own, such as Microsoft Defender SmartScreen's safety checks. Sol-Glo gives it no access to your accounts.</li>
 </ul>
 <p>Like any website, each of these places can see your computer's internet address when Sol-Glo connects to it. Links in your mail open in your own web browser, not in Sol-Glo.</p>
 </section>
@@ -59,9 +58,9 @@ draft: yes
 <h2>Removing an account, and taking back access</h2>
 <ul>
 <li><strong>In Sol-Glo:</strong> removing an account in Settings deletes its sign-in and the copy of its mail from your PC. Your mail at the provider is not touched. For a POP3 account, whose only copy may be on your PC, Sol-Glo asks whether to keep that mail or delete it.</li>
-<li><strong>Google:</strong> removing a Google account in Sol-Glo also cancels Sol-Glo's access at Google. You can also cancel it yourself at any time in your Google Account, under Security &gt; <a href="https://myaccount.google.com/connections">Your connections to third-party apps &amp; services</a>.</li>
-<li><strong>Microsoft:</strong> Microsoft does not let an app cancel its own access, so after removing an Outlook.com account in Sol-Glo, cancel it in your Microsoft account under Privacy &gt; <a href="https://account.microsoft.com/privacy/app-access">Apps and services that can access your data</a>.</li>
-<li><strong>Yahoo:</strong> delete the app password in your Yahoo account's security settings.</li>
+<li><strong>Google:</strong> removing a Google account in Sol-Glo also cancels Sol-Glo's access at Google. You can also cancel it yourself at any time on your Google Account's <a href="https://myaccount.google.com/linkedapps">linked apps page</a>: choose Sol-Glo, then See details, and remove its access.</li>
+<li><strong>Microsoft:</strong> Microsoft does not let an app cancel its own access, so after removing an Outlook.com account in Sol-Glo, cancel it in your Microsoft account: open <a href="https://account.microsoft.com/privacy">account.microsoft.com, Privacy</a>, choose Apps and services that can access your data, then Edit under Sol-Glo and Remove these permissions.</li>
+<li><strong>Yahoo:</strong> delete Sol-Glo's app password on your Yahoo Account Security page.</li>
 <li><strong>Everything at once:</strong> uninstall Sol-Glo and delete the folder <code>%LOCALAPPDATA%\Sol-Glo</code>.</li>
 </ul>
 </section>
