@@ -1,0 +1,32 @@
+title: Signing in with Yahoo: Sol-Glo
+description: Hands your Yahoo sign-in back to Sol-Glo on your PC.
+path: /oauth/yahoo.html
+scripts: /oauth/yahoo-forward.js
+connect: none
+robots: noindex
+
+<section class="card hero">
+<p class="eyebrow">Sign in with Yahoo</p>
+<div id="oauth-nojs">
+<h1>Back to Sol-Glo</h1>
+<p class="lead">This page hands your Yahoo sign-in back to Sol-Glo, and needs JavaScript to do it. Turn JavaScript on and sign in again from Sol-Glo, or add Yahoo with an <a href="/help/#yahoo">app password</a> instead.</p>
+</div>
+<div id="oauth-going" hidden>
+<h1>Returning you to Sol-Glo</h1>
+<p class="lead">Your Yahoo sign-in is going back to Sol-Glo on this PC. You can close this tab once Sol-Glo says you're signed in.</p>
+</div>
+<div id="oauth-paste" hidden>
+<h1>Paste this into Sol-Glo</h1>
+<p class="lead">Copy this code and paste it into the box Sol-Glo is showing. It works only with that Sol-Glo window, and only for a few minutes.</p>
+<label class="soft" for="oauth-code">Your Yahoo sign-in code</label>
+<div class="copyrow">
+<input id="oauth-code" type="text" readonly spellcheck="false" autocomplete="off">
+<button id="oauth-copy" class="btn" type="button">Copy</button>
+</div>
+<p id="oauth-copied" class="soft" role="status"></p>
+</div>
+<div id="oauth-bad" hidden>
+<h1>Return to Sol-Glo and try again</h1>
+<p class="lead">This sign-in link isn't one Sol-Glo can use, so nothing was sent anywhere. Go back to Sol-Glo and choose <strong>Sign in with Yahoo</strong> again.</p>
+</div>
+</section>

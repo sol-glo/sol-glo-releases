@@ -10,7 +10,7 @@ served from `docs/fonts/` under the SIL Open Font License; see the OFL files bes
   `scripts`, `connect`, `robots`), a blank line, then the page's HTML. `build.py`'s docstring explains each header.
   The shared header, aurora and footer are in `site-src/layout.html`; the look is `docs/assets/site.css`.
 - Files in `site-src/static/` are copied into `docs/` as they are: `assets/site.js`, and the Yahoo sign-in page's
-  script once that page lands.
+  script, `oauth/yahoo-forward.js` (tests: `node --test site-src/tests/oauth_yahoo.test.mjs`).
 - Then run `python site-src/build.py`, which writes `docs/`, `docs/sitemap.xml` and `docs/robots.txt`. Two locks keep
   every page free of anything from another site:
   - Each page carries a Content-Security-Policy. The browser loads only this site's own files and runs only the page's
