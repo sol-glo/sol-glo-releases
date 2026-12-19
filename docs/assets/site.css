@@ -126,6 +126,7 @@ table.servers th { color: var(--text); font-weight: 600; }
 .cta { text-align: center; }
 .cta .actions { justify-content: center; }
 .cta .lead { margin: 0 auto; }
+.shot-todo { display: grid; place-items: center; aspect-ratio: 16 / 10; padding: 16px; border-radius: 16px; border: 1px dashed var(--amber); color: #FFE0AE; font-size: 14px; text-align: center; background: rgba(246, 184, 96, 0.06); }
 
 /* Download */
 .relline { margin: 14px 0 0; color: var(--text-soft); font-size: 14px; }
