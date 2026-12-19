@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Help: adding your accounts to Sol-Glo</title>
+<meta name="description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo.">
+<link rel="canonical" href="https://sol-glo.app/help/">
+<meta name="theme-color" content="#070B14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sol-Glo">
+<meta property="og:title" content="Help: adding your accounts to Sol-Glo">
+<meta property="og:description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo.">
+<meta property="og:url" content="https://sol-glo.app/help/">
+<meta property="og:image" content="https://sol-glo.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sol-Glo, a free email app for Windows, showing its inbox.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Sora-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<svg class="aurora" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="sky" cx="50%" cy="0%" r="85%"><stop offset="0" stop-color="#10264A"/><stop offset="1" stop-color="#070B14"/></radialGradient></defs>
+<rect width="1440" height="900" fill="url(#sky)"/>
+<g fill="#CFE6FF" opacity="0.6"><circle cx="120" cy="80" r="1.2"/><circle cx="340" cy="40" r="1"/><circle cx="610" cy="96" r="1.4"/><circle cx="830" cy="52" r="1"/><circle cx="1090" cy="88" r="1.3"/><circle cx="1310" cy="36" r="1"/><circle cx="1220" cy="150" r="0.9"/><circle cx="470" cy="150" r="0.9"/></g>
+<path d="M0 740 L170 630 L300 700 L500 550 L690 690 L860 590 L1040 700 L1230 600 L1440 690 L1440 900 L0 900 Z" fill="#0C1426"/>
+<path d="M0 820 L220 730 L420 800 L640 710 L880 800 L1120 720 L1440 810 L1440 900 L0 900 Z" fill="#09101E"/>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="/" aria-label="Sol-Glo home">
+<svg aria-hidden="true" width="30" height="30" viewBox="30 22 196 196" overflow="visible"><defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"><path d="M52 120 V196 a10 10 0 0 0 10 10 H194 a10 10 0 0 0 10-10 V120 M52 124 L128 172 L204 124" stroke="#5EE0D2"/><path d="M88 120 A40 40 0 0 1 168 120" stroke="#F6B860"/><path d="M73.5 100.2 L47.2 90.6 M85.8 80.2 L65.4 61.0 M105.0 66.7 L93.9 41.0 M128.0 62.0 L128.0 34.0 M151.0 66.7 L162.1 41.0 M170.2 80.2 L190.6 61.0 M182.5 100.2 L208.8 90.6" stroke="#F6B860" stroke-width="10"/></g></svg>
+<span>Sol-Glo</span>
+</a>
+<nav aria-label="Site">
+<ul class="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/help/" aria-current="page">Help</a></li>
+<li><a href="/whats-new/">What's new</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+<a class="btn small" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div>
+</header>
+<main id="main" class="wrap">
+<section class="card">
+<p class="eyebrow">Help</p>
+<h1>Adding your accounts</h1>
+<p class="lead">Open Sol-Glo's Settings, choose Accounts, then Add account. Pick the kind of account below.</p>
+<p>Jump to: <a href="#gmail">Gmail and Google Workspace</a> · <a href="#outlook">Outlook.com and Hotmail</a> · <a href="#yahoo">Yahoo</a> · <a href="#imap">Other mail (IMAP)</a> · <a href="#pop3">POP3</a></p>
+</section>
+
+<section class="card" id="gmail">
+<h2>Gmail and Google Workspace</h2>
+<ol class="steps">
+<li>Choose <strong>Google</strong>. Your web browser opens Google's sign-in page.</li>
+<li>Sign in as usual, and allow Sol-Glo to read, organize and send your mail.</li>
+<li>Go back to Sol-Glo. Your mail starts to arrive.</li>
+</ol>
+<p class="soft">While Google is still reviewing Sol-Glo, its page may say the app isn't verified. To go on, choose <strong>Advanced</strong>, then continue to Sol-Glo. At work, your Google Workspace administrator can mark Sol-Glo as trusted for everyone.</p>
+</section>
+
+<section class="card" id="outlook">
+<h2>Outlook.com and Hotmail</h2>
+<ol class="steps">
+<li>Choose <strong>Outlook.com</strong>. Your web browser opens Microsoft's sign-in page.</li>
+<li>Sign in with your password and, if you use one, your two-step code.</li>
+<li>Allow Sol-Glo to read and send your mail. Microsoft may mark Sol-Glo as <em>unverified</em> for now; you can still accept.</li>
+<li>Go back to Sol-Glo. You won't need to sign in again.</li>
+</ol>
+<p class="soft">If Sol-Glo says it can't reach your mail, IMAP may be turned off for your mailbox. It is off by default. In Outlook.com, open Settings &gt; Mail &gt; Forwarding and IMAP, turn on <strong>Let devices and apps use IMAP</strong>, and choose Save. Work mailboxes on Microsoft 365 work the same way, where their administrator allows it.</p>
+</section>
+
+<section class="card" id="yahoo">
+<h2>Yahoo Mail: use an app password</h2>
+<p>Yahoo lets other email apps in with an <em>app password</em>: a separate password made for Sol-Glo alone. You never give Sol-Glo your usual Yahoo password.</p>
+<ol class="steps">
+<li>Sign in to Yahoo in your web browser and open your <strong>Account Security</strong> page. Under <strong>External connections</strong>, choose <strong>Create app password</strong>.</li>
+<li>Type <strong>Sol-Glo</strong> as the app's name, choose <strong>Generate password</strong>, copy the password, then choose <strong>Done</strong>.</li>
+<li>In Sol-Glo, choose <strong>Other email (Yahoo, IMAP, POP3)</strong>, type your Yahoo address, and paste the app password.</li>
+</ol>
+<p class="soft">Yahoo doesn't offer app passwords on every account. To stop Sol-Glo's access later, delete that app password on the same Yahoo page.</p>
+<p class="soft"><strong>Coming soon:</strong> Sign in with Yahoo, so you won't need an app password. This page will change when it arrives.</p>
+</section>
+
+<section class="card" id="imap">
+<h2>Other mail (IMAP)</h2>
+<p>For any other provider that offers IMAP, choose <strong>Other email (Yahoo, IMAP, POP3)</strong>, then type your address and password. If Sol-Glo doesn't find the servers by itself, your provider's help pages list them. These are the usual settings:</p>
+<table class="servers">
+<thead><tr><th scope="col">For</th><th scope="col">Server</th><th scope="col">Port and security</th></tr></thead>
+<tbody>
+<tr><td>Reading mail (IMAP)</td><td>often <code>imap.</code> + your provider's domain</td><td>993, SSL/TLS</td></tr>
+<tr><td>Sending mail (SMTP)</td><td>often <code>smtp.</code> + your provider's domain</td><td>465, SSL/TLS (or 587, STARTTLS)</td></tr>
+</tbody>
+</table>
+<p class="soft">With IMAP, your folders appear in Sol-Glo, and what you send is also saved in the provider's Sent folder. A Gmail address always uses <a href="#gmail">Google sign-in</a> instead, for labels and search.</p>
+</section>
+
+<section class="card" id="pop3">
+<h2>POP3</h2>
+<p>Use POP3 only if your provider has no IMAP. Sol-Glo downloads your mail to your PC, and keeps a copy on the server unless you turn that off. There are no folders, and mail you send is kept on your PC.</p>
+<table class="servers">
+<thead><tr><th scope="col">For</th><th scope="col">Port and security</th></tr></thead>
+<tbody>
+<tr><td>Reading mail (POP3)</td><td>995, SSL/TLS</td></tr>
+<tr><td>Sending mail (SMTP)</td><td>465, SSL/TLS (or 587, STARTTLS)</td></tr>
+</tbody>
+</table>
+<p class="soft">Because your PC may hold the only copy of POP3 mail, removing a POP3 account asks first whether to keep its mail on your PC.</p>
+</section>
+
+<section class="card">
+<h2>Still stuck?</h2>
+<p>Write to <a href="mailto:support@sol-glo.app">support@sol-glo.app</a>. If Sol-Glo shows an error, Settings &gt; About &gt; Copy diagnostics copies a short report you can paste into your mail. It holds no addresses or mail.</p>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap bar">
+<span class="copy">© 2026 Handi-CaT LLC. All rights reserved.</span>
+<a href="/help/">Help</a>
+<a href="/whats-new/">What's new</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="/contact/">Contact</a>
+<a href="https://github.com/sol-glo/sol-glo-releases/releases">Releases</a>
+</div>
+</footer>
+</body>
+</html>
