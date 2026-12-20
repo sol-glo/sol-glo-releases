@@ -44,6 +44,7 @@ The portable zip is `.../latest/download/SolGlo-win-Portable.zip`.
 
 ## Microsoft's domain proof
 
-`docs/.well-known/microsoft-identity-association.json` is the slot for Microsoft's publisher domain verification. Its
-`applicationId` is all zeros until the app registration's Application (client) ID goes there. Microsoft finds it at
-`https://sol-glo.app/.well-known/microsoft-identity-association.json`.
+`docs/.well-known/microsoft-identity-association.json` is Microsoft's publisher domain verification. Its
+`applicationId` is the Sol-Glo app registration's Application (client) ID, which is public by design. Microsoft finds
+it at `https://sol-glo.app/.well-known/microsoft-identity-association.json`. The file lives only in docs/ (the build
+does not write it); site-src/tests/test_domain_proof.py checks its shape.
