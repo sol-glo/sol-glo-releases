@@ -28,6 +28,16 @@ test("forwards an error the same way", () => {
 test("drops every other parameter", () => {
   const out = target(`?code=x&state=8080.${NONCE}&next=https://evil.example/&redirect_uri=https://evil.example/`);
   assert.equal(out, `http://127.0.0.1:8080/?code=x&state=8080.${NONCE}`);
+  assert.equal(new URL(out).hostname, "127.0.0.1");
+});
+test("a query naming another host still forwards only to 127.0.0.1", () => {
+  for (const extra of ["host=evil.example", "hostname=evil.example", "redirect_uri=http://evil.example:8080/",
+                       "port=1", "origin=https://evil.example"]) {
+    const out = target(`?code=x&state=8080.${NONCE}&${extra}`);
+    assert.equal(out, `http://127.0.0.1:8080/?code=x&state=8080.${NONCE}`, extra);
+    assert.equal(new URL(out).hostname, "127.0.0.1", extra);
+    assert.equal(new URL(out).port, "8080", extra);
+  }
 });
 test("passes code and state on byte for byte (never form-decoded)", () => {
   for (const code of ["a+b", "a%2Bb", "a%2bb", "A.b~c-d_e%2F+/=?:@"]) {
