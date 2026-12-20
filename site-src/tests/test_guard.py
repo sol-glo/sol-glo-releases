@@ -2,7 +2,7 @@
 
     python -m unittest discover -s site-src/tests
 """
-import pathlib, subprocess, sys, unittest
+import pathlib, re, subprocess, sys, unittest
 
 SRC = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SRC))
@@ -65,6 +65,26 @@ class Guard(unittest.TestCase):
         layout = (SRC / "layout.html").read_text(encoding="utf-8")
         self.assertIn(build.CSP_META, layout)
         self.assertEqual(build.check(layout, "layout.html", layout=True), [])
+
+class SignInPage(unittest.TestCase):
+    """The Yahoo hand-back page handles a sign-in code, so it carries nothing else that navigates."""
+
+    def test_the_built_page_links_only_to_help(self):
+        subprocess.run([sys.executable, str(SRC / "build.py")], capture_output=True, check=True)
+        page = (SRC.parent / "docs" / "oauth" / "yahoo.html").read_text(encoding="utf-8")
+        self.assertEqual(build.bare_check(page, "yahoo.html"), [])
+        self.assertEqual(re.findall(r"<a\b[^>]*>", page), ['<a href="/help/#yahoo">'])
+        self.assertNotIn("<!--chrome-->", page)
+        home = (SRC.parent / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("<header", home)
+        self.assertNotIn("<!--chrome-->", home)
+
+    def test_anything_else_that_navigates_is_refused(self):
+        for bad in ['<a href="/">x</a>', '<a href="https://github.com/sol-glo/sol-glo-releases/releases">x</a>',
+                    '<a href="/privacy/">x</a>', '<a class="skip" href="#main">x</a>', '<a href="/help/" target="_blank">x</a>',
+                    '<header class="top"></header>', '<footer class="foot"></footer>', '<nav></nav>']:
+            with self.subTest(bad):
+                self.assertTrue(build.bare_check(f"<p>ok</p>\n{bad}\n", "bare"))
 
 if __name__ == "__main__":
     unittest.main()
