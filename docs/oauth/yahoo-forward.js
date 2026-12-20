@@ -1,42 +1,57 @@
 /* Sol-Glo's Yahoo sign-in hand-back. Yahoo sends the browser here with ?code=...&state=... (or ?error=...).
    This page forwards ONLY to Sol-Glo's own listener on this PC, http://127.0.0.1:<port>/, where <port> is the
    digits before the first "." in `state` (1024-65535). Nothing else from the address is copied: the query is
-   rebuilt from `code` (or `error`) and `state`, by name. A `state` of "p.<random>" (paste mode) forwards nothing
-   and shows the code for the user to paste into Sol-Glo. Anything else forwards nothing and shows an error.
+   rebuilt from `code` (or `error`) and `state`, found by name in the raw query and passed on byte for byte
+   (never form-decoded, which would turn a "+" into a space). A `state` of "p.<random>" (paste mode) forwards
+   nothing and shows the code for the user to paste into Sol-Glo. Anything else forwards nothing and shows an error.
    No other script, no analytics, no storage, no network requests. */
 (function () {
   "use strict";
 
   var STATE = /^([1-9][0-9]{3,4})\.([A-Za-z0-9_-]{16,256})$/;   // "<port>.<random>", made by Sol-Glo
-  var CODE = /^[\x21-\x7E]{1,4096}$/;                            // printable ASCII, no spaces (RFC 6749 VSCHAR)
   var PASTE = /^p\.[A-Za-z0-9_-]{16,256}$/;                       // "p.<random>": paste mode, never forwarded
   var ERROR = /^[A-Za-z0-9_.-]{1,64}$/;
+  // A raw query value: URL query characters other than "&" and "#", with "%" only as "%" and two hex digits.
+  var RAW = /^(?:[A-Za-z0-9\-._~!$'()*+,;=:@\/?]|%[0-9A-Fa-f]{2}){1,4096}$/;
+  var CODE = /^[\x21-\x7E]{1,4096}$/;                            // the code itself: printable ASCII, no spaces
 
-  function one(params, name) {
-    var all = params.getAll(name);
-    return all.length === 1 ? all[0] : (all.length === 0 ? null : undefined);
+  // The raw value of the one parameter called `name` (null if absent, undefined if more than one).
+  function one(search, name) {
+    var found = [];
+    search.replace(/^\?/, "").split("&").forEach(function (pair) {
+      var eq = pair.indexOf("=");
+      if ((eq < 0 ? pair : pair.slice(0, eq)) === name) found.push(eq < 0 ? "" : pair.slice(eq + 1));
+    });
+    return found.length === 1 ? found[0] : (found.length === 0 ? null : undefined);
+  }
+
+  // The code as Sol-Glo will use it: "%XX" decoded, "+" kept as "+". Null if it is not a usable code.
+  function codeOf(raw) {
+    if (typeof raw !== "string" || !RAW.test(raw)) return null;
+    var text;
+    try { text = decodeURIComponent(raw); } catch (e) { return null; }
+    return CODE.test(text) ? text : null;
   }
 
   // What to do with this address: {forward: url}, {paste: code}, or null (nothing forwarded, nothing shown).
   function decide(search) {
-    var params = new URLSearchParams(search);
-    var state = one(params, "state"), code = one(params, "code"), error = one(params, "error");
+    var state = one(search, "state"), code = one(search, "code"), error = one(search, "error");
     if (typeof state !== "string" || code === undefined || error === undefined) return null;
-    if (PASTE.test(state)) return code !== null && error === null && CODE.test(code) ? { paste: code } : null;
-    var url = target(params, state, code, error);
+    if (PASTE.test(state)) return code !== null && error === null && codeOf(code) !== null ? { paste: codeOf(code) } : null;
+    var url = target(state, code, error);
     return url ? { forward: url } : null;
   }
 
-  function target(params, state, code, error) {
+  function target(state, code, error) {
     var m = STATE.exec(state);
     if (!m) return null;
     var port = Number(m[1]);
     if (!(port >= 1024 && port <= 65535)) return null;
     var first;
-    if (code !== null && error === null && CODE.test(code)) first = "code=" + encodeURIComponent(code);
-    else if (error !== null && code === null && ERROR.test(error)) first = "error=" + encodeURIComponent(error);
+    if (code !== null && error === null && codeOf(code) !== null) first = "code=" + code;
+    else if (error !== null && code === null && ERROR.test(error)) first = "error=" + error;
     else return null;
-    return "http://127.0.0.1:" + port + "/?" + first + "&state=" + encodeURIComponent(state);
+    return "http://127.0.0.1:" + port + "/?" + first + "&state=" + state;
   }
 
   if (typeof module === "object" && module.exports) { module.exports = { decide: decide }; return; }

@@ -29,14 +29,27 @@ test("drops every other parameter", () => {
   const out = target(`?code=x&state=8080.${NONCE}&next=https://evil.example/&redirect_uri=https://evil.example/`);
   assert.equal(out, `http://127.0.0.1:8080/?code=x&state=8080.${NONCE}`);
 });
-test("passes code and state unchanged (round-trips through the encoding)", () => {
-  const code = "A.b~c-d_e%2F+/=?&#";
-  const out = new URL(target(`?code=${S(code)}&state=8080.${NONCE}`));
-  assert.equal(out.searchParams.get("code"), code);
-  assert.equal(out.searchParams.get("state"), `8080.${NONCE}`);
+test("passes code and state on byte for byte (never form-decoded)", () => {
+  for (const code of ["a+b", "a%2Bb", "a%2bb", "A.b~c-d_e%2F+/=?:@"]) {
+    assert.equal(target(`?code=${code}&state=8080.${NONCE}`), `http://127.0.0.1:8080/?code=${code}&state=8080.${NONCE}`, code);
+  }
+});
+test('a "+" and a "%2B" in the code are each forwarded unchanged', () => {
+  assert.equal(target(`?code=Ab+Cd&state=8080.${NONCE}`), `http://127.0.0.1:8080/?code=Ab+Cd&state=8080.${NONCE}`);
+  assert.equal(target(`?code=Ab%2BCd&state=8080.${NONCE}`), `http://127.0.0.1:8080/?code=Ab%2BCd&state=8080.${NONCE}`);
+  const out = new URL(target(`?code=Ab+Cd&state=8080.${NONCE}`));
   assert.equal(out.host, "127.0.0.1:8080");
   assert.equal(out.pathname, "/");
   assert.equal(out.username + out.password + out.hash, "");
+});
+test("refuses a raw code that would break out of its parameter or is badly encoded", () => {
+  for (const raw of ["a%2", "a%zz", "a%", "a b", "a<b", "a\"b", "a%00b", "a%0Ab", "a%20b", "a%C3%A9"])
+    assert.equal(target(`?code=${raw}&state=8080.${NONCE}`), null, raw);
+});
+test("matches names exactly in the raw query", () => {
+  assert.equal(target(`?%63ode=abc&state=8080.${NONCE}`), null);
+  assert.equal(target(`?code=abc&state=8080.${NONCE}&codex=zzz`), `http://127.0.0.1:8080/?code=abc&state=8080.${NONCE}`);
+  assert.equal(target(`?code=a=b&state=8080.${NONCE}`), `http://127.0.0.1:8080/?code=a=b&state=8080.${NONCE}`);
 });
 
 const hostile = {
@@ -126,6 +139,8 @@ test("paste mode: decides to show the code, never a URL", () => {
 test("paste mode: refuses an error, a bad code, or a malformed paste state", () => {
   assert.equal(decide(`?error=access_denied&state=p.${NONCE}`), null);
   assert.equal(decide(`?code=${S("a b")}&state=p.${NONCE}`), null);
+  assert.equal(decide(`?code=a+b&state=p.${NONCE}`)?.paste, "a+b");
+  assert.equal(decide(`?code=a%2Bb&state=p.${NONCE}`)?.paste, "a+b");
   for (const st of ["p.", "p.short", `P.${NONCE}`, `p.${NONCE}:1`, `p.8080.${NONCE}`, `pp.${NONCE}`, `p${NONCE}`])
     assert.equal(decide(`?code=abc&state=${S(st)}`), null, st);
 });

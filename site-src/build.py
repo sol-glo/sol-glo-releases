@@ -10,6 +10,7 @@ Each page in site-src/pages/ starts with header lines, a blank line, then its HT
     scripts: /a.js /b.js    optional: the page's own scripts (default /assets/site.js; "none" for none)
     connect: none           optional: the page may make no network request at all (default: the GitHub API only)
     robots: noindex         optional: kept out of search engines and the sitemap
+    chrome: none            optional: no header or footer, and no link but to /help/ (the sign-in hand-back page)
 
 The header, the aurora and the footer come from layout.html. Files in site-src/static/ are copied to docs/ as is.
 No tracking and nothing from another site. Two locks make that so:
@@ -26,6 +27,7 @@ import html, pathlib, re, shutil, sys
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT.parent / "docs"
 SITE = "https://sol-glo.app"
+CHROME = re.compile(r"<!--chrome-->\n(.*?)<!--/chrome-->\n", re.S)
 NAV = [("/", "Home"), ("/help/", "Help"), ("/whats-new/", "What's new"), ("/contact/", "Contact")]
 API = "https://api.github.com"
 # Hosts a link (<a href>) may lead to. Matched exactly: "github.com" does not admit "github.com.evil.example".
@@ -78,6 +80,13 @@ def check(text, name, layout=False):
     return problems
 
 
+def bare_check(text, name):
+    """A page with "chrome: none" may hold no link but to this site's Help, and no header or footer."""
+    found = [a for a in re.findall(r"<a\b[^>]*>", text, re.I) if not re.fullmatch(r'<a href="/help/[\w#/-]*">', a)]
+    found += re.findall(r"<(?:header|footer|nav)\b", text, re.I)
+    return [f"{name}: a page without the header and footer may link only to /help/: {x}" for x in found]
+
+
 def csp(scripts, connect):
     script_src = "'self'" if scripts else "'none'"
     return ("default-src 'none'; script-src " + script_src + "; style-src 'self'; img-src 'self'; font-src 'self'; "
@@ -118,6 +127,12 @@ def build():
                       .replace("{{scripts}}", "".join(f'<script src="{s}" defer></script>\n' for s in scripts))
                       .replace("{{nav}}", nav)
                       .replace("{{body}}", body.strip()))
+        if meta.get("chrome") == "none":
+            # A page that handles a sign-in code carries nothing else that navigates: no header, no footer,
+            # and no link but to this site's Help.
+            text = CHROME.sub("", text)
+            problems += bare_check(text, page.name)
+        text = CHROME.sub(lambda m: m.group(1), text)
         target = OUT / path.lstrip("/") if path.endswith(".html") else OUT / (path.strip("/") or ".") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(text, encoding="utf-8", newline="\n")
