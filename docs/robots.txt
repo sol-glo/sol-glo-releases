@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /oauth/
+
+Sitemap: https://sol-glo.app/sitemap.xml
