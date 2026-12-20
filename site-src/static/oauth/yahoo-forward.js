@@ -1,9 +1,10 @@
 /* Sol-Glo's Yahoo sign-in hand-back. Yahoo sends the browser here with ?code=...&state=... (or ?error=...).
    This page forwards ONLY to Sol-Glo's own listener on this PC, http://127.0.0.1:<port>/, where <port> is the
    digits before the first "." in `state` (1024-65535). Nothing else from the address is copied: the query is
-   rebuilt from `code` (or `error`) and `state`, found by name in the raw query and passed on byte for byte
-   (never form-decoded, which would turn a "+" into a space). A `state` of "p.<random>" (paste mode) forwards
-   nothing and shows the code for the user to paste into Sol-Glo. Anything else forwards nothing and shows an error.
+   rebuilt from `code` (or `error`) and `state`, found by name in the raw query and forwarded unchanged, byte for
+   byte; Sol-Glo decodes them as form data (RFC 6749 Appendix B), so a "+" there means a space and a real "+"
+   comes as "%2B". A `state` of "p.<random>" (paste mode) forwards nothing and shows the code, decoded the same way,
+   for the user to paste into Sol-Glo. Anything else forwards nothing and shows an error.
    No other script, no analytics, no storage, no network requests. */
 (function () {
   "use strict";
@@ -25,11 +26,17 @@
     return found.length === 1 ? found[0] : (found.length === 0 ? null : undefined);
   }
 
-  // The code as Sol-Glo will use it: "%XX" decoded, "+" kept as "+". Null if it is not a usable code.
+  // Whether a raw `code` is safe to forward unchanged: query characters only, "%XX" well formed, and no
+  // percent-encoded space, control or non-ASCII character. (A bare "+" is forwarded as is; Sol-Glo decides.)
+  function forwardable(raw) {
+    if (typeof raw !== "string" || !RAW.test(raw)) return false;
+    try { return CODE.test(decodeURIComponent(raw)); } catch (e) { return false; }
+  }
+
+  // The code as Sol-Glo decodes it, as form data: "+" is a space, "%XX" a byte. Null if that is not a usable code.
   function codeOf(raw) {
-    if (typeof raw !== "string" || !RAW.test(raw)) return null;
-    var text;
-    try { text = decodeURIComponent(raw); } catch (e) { return null; }
+    if (!forwardable(raw)) return null;
+    var text = decodeURIComponent(raw.replace(/\+/g, " "));
     return CODE.test(text) ? text : null;
   }
 
@@ -48,7 +55,7 @@
     var port = Number(m[1]);
     if (!(port >= 1024 && port <= 65535)) return null;
     var first;
-    if (code !== null && error === null && codeOf(code) !== null) first = "code=" + code;
+    if (code !== null && error === null && forwardable(code)) first = "code=" + code;
     else if (error !== null && code === null && ERROR.test(error)) first = "error=" + error;
     else return null;
     return "http://127.0.0.1:" + port + "/?" + first + "&state=" + state;

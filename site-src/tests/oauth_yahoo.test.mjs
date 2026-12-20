@@ -39,15 +39,12 @@ test("a query naming another host still forwards only to 127.0.0.1", () => {
     assert.equal(new URL(out).port, "8080", extra);
   }
 });
-test("passes code and state on byte for byte (never form-decoded)", () => {
-  for (const code of ["a+b", "a%2Bb", "a%2bb", "A.b~c-d_e%2F+/=?:@"]) {
+test("forwards the query unchanged, byte for byte; Sol-Glo decodes it as form data (RFC 6749 App. B)", () => {
+  for (const code of ["a+b%2Bc", "a+b", "a%2Bb", "a%2bb", "A.b~c-d_e%2F+/=?:@"]) {
     assert.equal(target(`?code=${code}&state=8080.${NONCE}`), `http://127.0.0.1:8080/?code=${code}&state=8080.${NONCE}`, code);
   }
-});
-test('a "+" and a "%2B" in the code are each forwarded unchanged', () => {
-  assert.equal(target(`?code=Ab+Cd&state=8080.${NONCE}`), `http://127.0.0.1:8080/?code=Ab+Cd&state=8080.${NONCE}`);
-  assert.equal(target(`?code=Ab%2BCd&state=8080.${NONCE}`), `http://127.0.0.1:8080/?code=Ab%2BCd&state=8080.${NONCE}`);
-  const out = new URL(target(`?code=Ab+Cd&state=8080.${NONCE}`));
+  const out = new URL(target(`?code=a+b%2Bc&state=8080.${NONCE}`));
+  assert.equal(out.search, `?code=a+b%2Bc&state=8080.${NONCE}`);
   assert.equal(out.host, "127.0.0.1:8080");
   assert.equal(out.pathname, "/");
   assert.equal(out.username + out.password + out.hash, "");
@@ -149,8 +146,9 @@ test("paste mode: decides to show the code, never a URL", () => {
 test("paste mode: refuses an error, a bad code, or a malformed paste state", () => {
   assert.equal(decide(`?error=access_denied&state=p.${NONCE}`), null);
   assert.equal(decide(`?code=${S("a b")}&state=p.${NONCE}`), null);
-  assert.equal(decide(`?code=a+b&state=p.${NONCE}`)?.paste, "a+b");
+  // Shown as Sol-Glo decodes it (form data): "%2B" is a "+", and a bare "+" is a space, which no code has.
   assert.equal(decide(`?code=a%2Bb&state=p.${NONCE}`)?.paste, "a+b");
+  assert.equal(decide(`?code=a+b&state=p.${NONCE}`), null);
   for (const st of ["p.", "p.short", `P.${NONCE}`, `p.${NONCE}:1`, `p.8080.${NONCE}`, `pp.${NONCE}`, `p${NONCE}`])
     assert.equal(decide(`?code=abc&state=${S(st)}`), null, st);
 });
