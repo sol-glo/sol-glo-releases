@@ -114,6 +114,7 @@ table.servers th, table.servers td { text-align: left; padding: 8px 12px; border
 table.servers th { color: var(--text); font-weight: 600; }
 table.moves th[scope="row"] { width: 30%; vertical-align: top; }
 .after { margin-top: 24px; }
+.shots { align-items: start; margin: 24px 0 28px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 .updated { color: var(--text-dim); font-size: 14px; }
 
 /* Home: works-with chips, feature rows, the closing call */
