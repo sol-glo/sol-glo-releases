@@ -24,9 +24,11 @@ served from `docs/fonts/` under the SIL Open Font License; see the OFL files bes
 ## The version line and What's new
 
 `assets/site.js` asks the GitHub API for the newest release and fills in any `data-release` element with the
-version, date and file size. What's new (`/whats-new/`) lists the releases and their notes the same way. Without
-JavaScript, or if the API can't be reached, the pages keep the text they were built with. That text is a plain line
-on Home and Download, and a static list on What's new, which needs a line added for each new version.
+version, date and file size. Without JavaScript, or if the API can't be reached, Home and Download keep the plain
+line they were built with.
+
+What's new (`/whats-new/`) is only the list written in `site-src/pages/9-whats-new.html`: it runs no script and
+makes no request, because the GitHub releases carry no notes. Add each new version's entry there when it ships.
 
 ## Download link
 
