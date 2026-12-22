@@ -112,6 +112,8 @@ figcaption { margin-top: 10px; color: var(--text-soft); font-size: 14px; text-al
 table.servers { border-collapse: collapse; width: 100%; font-size: 15px; }
 table.servers th, table.servers td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--edge); color: var(--text-mid); }
 table.servers th { color: var(--text); font-weight: 600; }
+table.moves th[scope="row"] { width: 30%; vertical-align: top; }
+.after { margin-top: 24px; }
 .updated { color: var(--text-dim); font-size: 14px; }
 
 /* Home: works-with chips, feature rows, the closing call */
@@ -155,6 +157,10 @@ code { font: 14px/1.4 ui-monospace, Consolas, monospace; color: var(--text); bac
   .feature, .feature.flip { grid-template-columns: 1fr; gap: 20px; }
   .feature.flip .text { order: 0; }
   .works { padding: 18px 24px; }
+  table.moves thead { display: none; }
+  table.moves th[scope="row"], table.moves td { display: block; width: auto; padding: 0; border: 0; }
+  table.moves th[scope="row"] { padding-top: 12px; }
+  table.moves td { padding-bottom: 12px; border-bottom: 1px solid var(--edge); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .bar, .card { background: #0D1424; -webkit-backdrop-filter: none; backdrop-filter: none; }
