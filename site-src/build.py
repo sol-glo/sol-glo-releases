@@ -47,6 +47,10 @@ TAG = re.compile(r"<\s*([a-z][\w:-]*)([^>]*)>", re.I)
 CSS_URL = re.compile(r"""url\(\s*(["']?)([^"')]*)\1\s*\)""", re.I)
 
 
+# What an unfinished merge leaves behind: the page would show it.
+CONFLICT = re.compile(r"^(?:<{7} .*|={7}|>{7} .*)$", re.M)
+
+
 def local(url):
     """A path on this site (or a fragment): "/x", "#x". Not "//host"."""
     return (url.startswith("/") and not url.startswith("//") and "\\" not in url) or url.startswith("#")
@@ -74,6 +78,8 @@ def check(text, name, layout=False):
                 ok = link_ok(url) if (attr == "href" and tag == "a") else local(url) or (layout and url in LAYOUT_VALUES)
                 if not ok:
                     problems.append(f"{name}: <{tag} {attr}=\"{url[:80]}\"> leads off the site")
+    for m in CONFLICT.finditer(text):
+        problems.append(f"{name}: holds a merge conflict marker ({m.group(0)[:20]})")
     for m in CSS_URL.finditer(text):
         if not local(html.unescape(m.group(2)).strip()):
             problems.append(f"{name}: url({m.group(2)[:80]}) leads off the site")
