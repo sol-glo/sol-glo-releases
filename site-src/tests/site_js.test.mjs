@@ -7,7 +7,7 @@ import vm from "node:vm";
 
 const here = new URL(".", import.meta.url);
 const source = readFileSync(new URL("../static/assets/site.js", here), "utf8");
-const release = { tag_name: "v0.1.7", published_at: "2026-12-22T00:00:00Z", body: "", draft: false, prerelease: false,
+const release = { tag_name: "v0.1.9", published_at: "2026-12-23T01:06:36Z", body: "", draft: false, prerelease: false,
   assets: [{ name: "SolGlo-win-Setup.exe", size: 83886080 }] };
 
 async function run({ withVersionLine }) {
@@ -23,7 +23,7 @@ async function run({ withVersionLine }) {
     createDocumentFragment: () => { list.touched++; return { appendChild() {} }; },
   };
   const fetch = (url) => { fetched.push(url); return Promise.resolve({ ok: true,
-    json: () => Promise.resolve(url.endsWith("/latest") ? release : [release, { ...release, tag_name: "v0.1.6" }]) }); };
+    json: () => Promise.resolve(url.endsWith("/latest") ? release : [release, { ...release, tag_name: "v0.1.8" }]) }); };
   vm.runInNewContext(source, { document, fetch });
   await new Promise((r) => setTimeout(r, 20));
   return { fetched, list, versionLine };
@@ -38,6 +38,7 @@ test("What's new keeps its built list when every release has empty notes", async
 test("the version line is still filled in (positive control: the script runs in this harness)", async () => {
   const { fetched, versionLine, list } = await run({ withVersionLine: true });
   assert.deepEqual(fetched, ["https://api.github.com/repos/sol-glo/sol-glo-releases/releases/latest"]);
-  assert.equal(versionLine.textContent, "Version 0.1.7 · released December 22, 2026 · 80 MB");
+  // Published at 8:06 PM in New York: December 22, as What's new says, though it is the 23rd in UTC.
+  assert.equal(versionLine.textContent, "Version 0.1.9 · released December 22, 2026 · 80 MB");
   assert.equal(list.touched, 0);
 });
