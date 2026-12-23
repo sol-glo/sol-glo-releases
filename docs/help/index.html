@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Help with Sol-Glo</title>
-<meta name="description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, search, and use the calendar and the weather.">
+<meta name="description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, open and attach files, search, and use the calendar, notifications and the weather.">
 <link rel="canonical" href="https://sol-glo.app/help/">
 <meta name="theme-color" content="#070B14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sol-Glo">
 <meta property="og:title" content="Help with Sol-Glo">
-<meta property="og:description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, search, and use the calendar and the weather.">
+<meta property="og:description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, open and attach files, search, and use the calendar, notifications and the weather.">
 <meta property="og:url" content="https://sol-glo.app/help/">
 <meta property="og:image" content="https://sol-glo.app/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@
 <p class="lead">To add an account, open Sol-Glo's Settings, choose Accounts, then Add account. Pick the kind of account below.</p>
 <p><strong>Your accounts:</strong> <a href="#gmail">Gmail and Google Workspace</a> · <a href="#outlook">Outlook.com and Hotmail</a> · <a href="#yahoo">Yahoo</a> · <a href="#imap">Other mail (IMAP)</a> · <a href="#pop3">POP3</a> · <a href="#signin">Signing in again</a></p>
 <p><strong>Used to Outlook?</strong> <a href="/help/outlook/">Coming from Outlook</a> shows where everything is.</p>
-<p><strong>Using Sol-Glo:</strong> <a href="#icons">Account icons</a> · <a href="#pictures">Pictures for senders</a> · <a href="#rightclick">Right-click a message</a> · <a href="#mailpictures">Pictures in a message</a> · <a href="#search">Search</a> · <a href="#calendar">Calendar</a> · <a href="#weather">Status bar and weather</a></p>
+<p><strong>Using Sol-Glo:</strong> <a href="#icons">Account icons</a> · <a href="#pictures">Pictures for senders</a> · <a href="#rightclick">Right-click a message</a> · <a href="#mailpictures">Pictures in a message</a> · <a href="#attachments">Attachments</a> · <a href="#search">Search</a> · <a href="#calendar">Calendar</a> · <a href="#notifications">Notifications</a> · <a href="#weather">Status bar and weather</a></p>
 </section>
 
 <section class="card" id="gmail">
@@ -126,6 +126,14 @@
 <p>Right-click a picture and choose <strong>Copy image</strong>, <strong>Save image as…</strong> or <strong>Open image</strong>. A double-click opens it in your picture viewer, unless the picture is a link: then the click opens the link.</p>
 </section>
 
+<section class="card" id="attachments">
+<h2>Attachments</h2>
+<p>Click a file in a message to open it. If Sol-Glo doesn't know its type, it asks first: choose <strong>Open anyway</strong> only if you were expecting the file. If you get many of that type, tick <strong>Don't ask again</strong>; to undo that, open <strong>Settings</strong>, <strong>Privacy</strong>. A program always asks.</p>
+<p>When a message has two or more files, <strong>Download all</strong> above them saves them all in a folder you pick. You can also drag a file to a folder, or right-click it and choose <strong>Copy file</strong>, then paste it in a folder or in another message.</p>
+<!--ATTACH-->
+<p>To attach files to a message you're writing, copy them in a folder and press <strong>Ctrl+V</strong> in the message, or drag them onto it. A picture you copy alone goes into the text instead. A click on an attached file's name opens it, so you can look at it once more before you send. Programs don't open from there.</p>
+</section>
+
 <section class="card" id="search">
 <h2>Search</h2>
 <p>Press <strong>Ctrl+K</strong>, <strong>Ctrl+E</strong> or <strong>F3</strong>, or click the search box. You can narrow a search with the filters under the box, or type them. A typed filter takes effect when you press space or Enter:</p>
@@ -142,13 +150,22 @@
 <p>Sol-Glo shows the calendars of your Google, Google Workspace, Outlook.com and Microsoft 365 accounts. Switch between mail and calendar with the <strong>Mail</strong> and <strong>Calendar</strong> buttons at the top of the sidebar, or press <strong>Ctrl+Shift+1</strong> and <strong>Ctrl+Shift+2</strong>. <strong>Page Up</strong> and <strong>Page Down</strong> go to the week, day or month before or after.</p>
 <p>The calendar needs your provider's permission. If you added your account before, Sol-Glo offers to <strong>sign in once more</strong>; on the sign-in page, allow the calendar.</p>
 <p>To make an event, choose <strong>New event</strong> or drag across the hours. Add people under Required or Optional to see when they're free, then choose <strong>Send</strong>. Nothing goes to anyone until you do.</p>
-<p>Right-click an event to open it, copy its details or delete it. Right-click an empty place to start a new event there. An event with nobody else in it is deleted at once, and <strong>Undo</strong> brings it back. If other people are in it, or it repeats, Sol-Glo asks first and tells you if it can't be brought back.</p>
+<p>Right-click an event to open it, copy it or delete it. Right-click an empty place to start a new event there. An event with nobody else in it is deleted at once, and <strong>Undo</strong> brings it back. If other people are in it, or it repeats, Sol-Glo asks first and tells you if it can't be brought back.</p>
 <figure class="after">
 <img class="shot own" src="/assets/calendar-menu.webp" width="738" height="430" alt="A right-click on an event called Team planning in the week: a menu with Open, Copy and Delete." loading="lazy" decoding="async">
 <figcaption>Right-click an event. Sample calendar.</figcaption>
 </figure>
+<p>To make a copy of an event, right-click it and choose <strong>Copy</strong>, then right-click an empty place and choose <strong>Paste</strong>. <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong> do the same, or drag the event with <strong>Ctrl</strong> held. The copy has no guests and no online meeting, and it doesn't repeat.</p>
 <p>For a video meeting, tick <strong>Online meeting</strong>. A Google calendar adds a Google Meet link; a Microsoft work or school calendar adds a Teams link. <strong>Join</strong> then shows on the event and on its reminder.</p>
-<p class="soft">Reminders show while Sol-Glo is open. With Windows' Do Not Disturb on, they wait quietly in the notification center instead.</p>
+<p class="soft">Reminders show while Sol-Glo is open. If one comes while your PC is locked or a program fills the screen, it waits in Windows' notification center. If you turned off Sol-Glo's notifications in Windows, it shows within a minute after you're back.</p>
+</section>
+
+<section class="card" id="notifications">
+<h2>Notifications</h2>
+<p>The notification of a new message has <strong>Archive</strong>, <strong>Delete</strong> and <strong>Reply</strong>. Archive and Delete work at once and leave Sol-Glo's window where it is; <strong>Undo</strong> waits for you there. When several messages come together, their notification has no buttons.</p>
+<p>A notification goes away by itself once its message is read, archived or deleted, here or on another device.</p>
+<p>If mail came while you were in another program, Sol-Glo's taskbar button shows a <strong>dot</strong> until you come back. While Sol-Glo's window is closed there is no button, so there is no dot either.</p>
+<p>To turn notifications and the dot off, or to hide the sender and subject, open <strong>Settings</strong>, <strong>Notifications</strong>. To quiet one account only, open <strong>Settings</strong>, <strong>Accounts</strong>, pick it, and turn off its <strong>Notifications</strong>.</p>
 </section>
 
 <section class="card" id="weather">
