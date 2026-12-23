@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Help with Sol-Glo</title>
-<meta name="description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, open and attach files, search, and use the calendar, notifications and the weather.">
+<meta name="description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, clear out a sender&#x27;s mail, open and attach files, search, and use the calendar, notifications and the weather.">
 <link rel="canonical" href="https://sol-glo.app/help/">
 <meta name="theme-color" content="#070B14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sol-Glo">
 <meta property="og:title" content="Help with Sol-Glo">
-<meta property="og:description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, open and attach files, search, and use the calendar, notifications and the weather.">
+<meta property="og:description" content="How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, clear out a sender&#x27;s mail, open and attach files, search, and use the calendar, notifications and the weather.">
 <meta property="og:url" content="https://sol-glo.app/help/">
 <meta property="og:image" content="https://sol-glo.app/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -59,7 +59,7 @@
 <p class="lead">To add an account, open Sol-Glo's Settings, choose Accounts, then Add account. Pick the kind of account below.</p>
 <p><strong>Your accounts:</strong> <a href="#gmail">Gmail and Google Workspace</a> · <a href="#outlook">Outlook.com and Hotmail</a> · <a href="#yahoo">Yahoo</a> · <a href="#imap">Other mail (IMAP)</a> · <a href="#pop3">POP3</a> · <a href="#signin">Signing in again</a></p>
 <p><strong>Used to Outlook?</strong> <a href="/help/outlook/">Coming from Outlook</a> shows where everything is.</p>
-<p><strong>Using Sol-Glo:</strong> <a href="#icons">Account icons</a> · <a href="#pictures">Pictures for senders</a> · <a href="#rightclick">Right-click a message</a> · <a href="#mailpictures">Pictures in a message</a> · <a href="#attachments">Attachments</a> · <a href="#search">Search</a> · <a href="#calendar">Calendar</a> · <a href="#notifications">Notifications</a> · <a href="#weather">Status bar and weather</a></p>
+<p><strong>Using Sol-Glo:</strong> <a href="#icons">Account icons</a> · <a href="#pictures">Pictures for senders</a> · <a href="#widelist">A wide message list</a> · <a href="#rightclick">Right-click a message</a> · <a href="#sweep">Sweep</a> · <a href="#spam">Keeping a sender out of Spam</a> · <a href="#mailpictures">Pictures in a message</a> · <a href="#attachments">Attachments</a> · <a href="#addresses">To, Cc and Bcc</a> · <a href="#search">Search</a> · <a href="#calendar">Calendar</a> · <a href="#notifications">Notifications</a> · <a href="#weather">Status bar and weather</a></p>
 </section>
 
 <section class="card" id="gmail">
@@ -106,9 +106,15 @@
 <p class="soft">A picture shows only when Gmail has checked that the message is really from that address. On other mail, and in accounts that aren't Google's for now, there are only initials, and the menu says why.</p>
 </section>
 
+<section class="card" id="widelist">
+<h2>A wide message list</h2>
+<p>Drag the edge between the message list and the open message to the right. When the list is wide enough, each message takes one line, with columns for <strong>From</strong>, <strong>Subject</strong> and <strong>Received</strong>. Drag it back and the cards return. Sol-Glo remembers the width.</p>
+<!--WIDE-->
+</section>
+
 <section class="card" id="rightclick">
 <h2>Right-click a message</h2>
-<p>Right-click a message in the list to reply, forward, archive, delete, print or save it, or to <strong>find mail from this sender</strong>. Where a line has a key, the key is beside it.</p>
+<p>Right-click a message in the list to reply, forward, archive, delete, print or save it, or to <strong>find mail from this sender</strong>, to <a href="#sweep">sweep out that sender's mail</a>, or to <a href="#calendar">make an event from it</a>. Where a line has a key, the key is beside it.</p>
 <figure class="after">
 <img class="shot own" src="/assets/message-menu.webp" width="610" height="760" alt="A right-click on a message in the list, and its menu: Reply, Reply all, Forward, Archive, Delete, Mark as read, Star, Print, Save as, Find mail from this sender, Label, Move to, Report spam, Snooze, Forward as attachment, Create rule from this message, Block the sender and Show original." loading="lazy" decoding="async">
 <figcaption>The menu for one message. Sample mail.</figcaption>
@@ -119,6 +125,27 @@
 <figcaption>One menu for three messages. Sample mail.</figcaption>
 </figure>
 <p><strong>Save as…</strong> keeps a whole message as a file (.eml), which other mail programs can open too.</p>
+</section>
+
+<section class="card" id="sweep">
+<h2>Sweep: clear out one sender's mail</h2>
+<p>Right-click a message and choose <strong>Sweep…</strong>, or find it under <strong>…</strong> above the open message. Sol-Glo counts that sender's mail in this folder and asks what to do with it:</p>
+<ul>
+<li><strong>Move all of it</strong> out of the folder.</li>
+<li><strong>Move all of it, and any that comes later.</strong> This makes a rule.</li>
+<li><strong>Keep the newest, move the rest.</strong></li>
+<li><strong>Always move what is older than 10 days.</strong> This makes a rule too.</li>
+</ul>
+<!--SWEEP-->
+<p>Under <strong>Move to</strong>, pick Trash, Archive or a folder. Sweep never erases mail, and one <strong>Undo</strong> takes all of it back, the rule too. To stop a sweep's rule later, switch it off in <strong>Settings</strong>, <strong>Rules</strong>.</p>
+<p class="soft">Sweep takes mail from exactly that one address. It isn't offered in Trash, Spam, Sent, Drafts and the Outbox, or for mail from your own addresses.</p>
+</section>
+
+<section class="card" id="spam">
+<h2>Keeping a sender out of Spam</h2>
+<p>If a good message lands in Spam, move it to your inbox. Sol-Glo then offers <strong>Always keep</strong> that sender <strong>out of Spam</strong>. The offer comes only when the message is proved to come from that address, and when you move one message, not several.</p>
+<p>To see the list, or to take a sender off it, open <strong>Settings</strong>, <strong>Privacy</strong>. A rule can keep mail out of Spam too.</p>
+<p class="soft">This works for Gmail and Google Workspace accounts for now. A sender you block stays blocked. If Sol-Glo was closed for more than about a week, mail that went to Spam meanwhile stays there.</p>
 </section>
 
 <section class="card" id="mailpictures">
@@ -135,6 +162,13 @@
 <figcaption>Download all, and a right-click on a file. Sample mail.</figcaption>
 </figure>
 <p>To attach files to a message you're writing, copy them in a folder and press <strong>Ctrl+V</strong> in the message, or drag them onto it. Pictures you paste alone go into the text instead. A click on an attached file's name opens a copy to look at; programs don't open from there.</p>
+</section>
+
+<section class="card" id="addresses">
+<h2>To, Cc and Bcc</h2>
+<p>You can paste a whole list of addresses into To, Cc or Bcc, from a mail, a table or Outlook. Text that isn't an address stays as text, so you can mend it before you send.</p>
+<p>Double-click a name to edit it. Right-click it to copy its address, move it to another box or remove it, or drag it to another box.</p>
+<p>If Sol-Glo suggests a wrong or old address while you type, point at it and choose the <strong>×</strong> beside it. It comes back if you write to that address again.</p>
 </section>
 
 <section class="card" id="search">
@@ -159,6 +193,9 @@
 <figcaption>Right-click an event. Sample calendar.</figcaption>
 </figure>
 <p>To make a copy of an event, right-click it and choose <strong>Copy</strong>, then right-click an empty place and choose <strong>Paste</strong>. <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong> do the same, or drag the event with <strong>Ctrl</strong> held. The copy has no guests and no online meeting, and it doesn't repeat.</p>
+<p>To make an event from a message, right-click the message and choose <strong>Create event from this message…</strong>. The subject becomes the title and the text goes into the notes. Pick the time, then save it. Nobody is invited unless you add them.</p>
+<!--EVENT-->
+<p>A web or mail address in an event's place or notes is a link: click it to open it. While you are typing there, use <strong>Ctrl</strong> and click.</p>
 <p>For a video meeting, tick <strong>Online meeting</strong>. A Google calendar adds a Google Meet link; a Microsoft work or school calendar adds a Teams link. <strong>Join</strong> then shows on the event and on its reminder.</p>
 <p class="soft">Reminders show while Sol-Glo is open. If one comes while your PC is locked or a program fills the screen, it waits in Windows' notification center. If you turned off Sol-Glo's notifications in Windows, it shows within a minute after you're back, while Sol-Glo is running.</p>
 </section>
