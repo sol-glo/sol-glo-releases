@@ -6,8 +6,9 @@
   "use strict";
   var API = "https://api.github.com/repos/sol-glo/sol-glo-releases/releases";
 
+  // The day in New York, as on What's new, whatever time zone the visitor is in.
   function date(iso) {
-    return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+    return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "America/New_York" });
   }
   function mb(bytes) { return Math.round(bytes / 1048576) + " MB"; }
   function version(r) { return String(r.tag_name || "").replace(/^v/, ""); }
