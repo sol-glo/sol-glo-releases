@@ -1,19 +1,21 @@
-title: Help: adding your accounts to Sol-Glo
-description: How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo.
+title: Help with Sol-Glo
+description: How to add Gmail, Google Workspace, Outlook.com, Yahoo, IMAP and POP3 accounts to Sol-Glo, sign in again, clear out a sender's mail, open and attach files, search, and use the calendar, notifications and the weather.
 path: /help/
 
 <section class="card">
 <p class="eyebrow">Help</p>
-<h1>Adding your accounts</h1>
-<p class="lead">Open Sol-Glo's Settings, choose Accounts, then Add account. Pick the kind of account below.</p>
-<p>Jump to: <a href="#gmail">Gmail and Google Workspace</a> · <a href="#outlook">Outlook.com and Hotmail</a> · <a href="#yahoo">Yahoo</a> · <a href="#icons">Account icons</a> · <a href="#calendar">Calendar</a> · <a href="#imap">Other mail (IMAP)</a> · <a href="#pop3">POP3</a></p>
+<h1>Help with Sol-Glo</h1>
+<p class="lead">To add an account, open Sol-Glo's Settings, choose Accounts, then Add account. Pick the kind of account below.</p>
+<p><strong>Your accounts:</strong> <a href="#gmail">Gmail and Google Workspace</a> · <a href="#outlook">Outlook.com and Hotmail</a> · <a href="#yahoo">Yahoo</a> · <a href="#imap">Other mail (IMAP)</a> · <a href="#pop3">POP3</a> · <a href="#signin">Signing in again</a></p>
+<p><strong>Used to Outlook?</strong> <a href="/help/outlook/">Coming from Outlook</a> shows where everything is.</p>
+<p><strong>Using Sol-Glo:</strong> <a href="#icons">Account icons</a> · <a href="#pictures">Pictures for senders</a> · <a href="#widelist">A wide message list</a> · <a href="#rightclick">Right-click a message</a> · <a href="#sweep">Sweep</a> · <a href="#spam">Keeping a sender out of Spam</a> · <a href="#mailpictures">Pictures in a message</a> · <a href="#attachments">Attachments</a> · <a href="#addresses">To, Cc and Bcc</a> · <a href="#search">Search</a> · <a href="#calendar">Calendar</a> · <a href="#notifications">Notifications</a> · <a href="#weather">Status bar and weather</a></p>
 </section>
 
 <section class="card" id="gmail">
 <h2>Gmail and Google Workspace</h2>
 <ol class="steps">
 <li>Choose <strong>Google</strong>. Your web browser opens Google's sign-in page.</li>
-<li>Sign in as usual, and allow Sol-Glo to read, organize and send your mail.</li>
+<li>Sign in as usual, and allow Sol-Glo to read, organize and send your mail. Allow the calendar too if you want it in Sol-Glo; mail works without it.</li>
 <li>Go back to Sol-Glo. Your mail starts to arrive.</li>
 </ol>
 <p class="soft">While Google is still reviewing Sol-Glo, its page may say the app isn't verified. To go on, choose <strong>Advanced</strong>, then continue to Sol-Glo. At work, your Google Workspace administrator can mark Sol-Glo as trusted for everyone.</p>
@@ -24,10 +26,10 @@ path: /help/
 <ol class="steps">
 <li>Choose <strong>Outlook.com</strong>. Your web browser opens Microsoft's sign-in page.</li>
 <li>Sign in with your password and, if you use one, your two-step code.</li>
-<li>Allow Sol-Glo to read and send your mail. Microsoft may mark Sol-Glo as <em>unverified</em> for now; you can still accept.</li>
-<li>Go back to Sol-Glo. You won't need to sign in again.</li>
+<li>Allow Sol-Glo to use your mail and calendar. Microsoft may mark Sol-Glo as <em>unverified</em> for now; you can still accept.</li>
+<li>Go back to Sol-Glo. Your mail starts to arrive.</li>
 </ol>
-<p class="soft">If Sol-Glo says it can't reach your mail, IMAP may be turned off for your mailbox. It is off by default. In Outlook.com, open Settings &gt; Mail &gt; Forwarding and IMAP, turn on <strong>Let devices and apps use IMAP</strong>, and choose Save. Work mailboxes on Microsoft 365 work the same way, where their administrator allows it.</p>
+<p class="soft">If you or your organization don't allow all of it, choose <strong>Add with mail only</strong>. That way uses IMAP, which may be turned off for your mailbox; it is off by default. In Outlook.com, open Settings &gt; Mail &gt; Forwarding and IMAP, turn on <strong>Let devices and apps use IMAP</strong>, and choose Save. Work mailboxes on Microsoft 365 work the same way, where their administrator allows it.</p>
 </section>
 
 <section class="card" id="yahoo">
@@ -47,12 +49,127 @@ path: /help/
 <p>When you view all your accounts together, each message shows its account's icon. To change one, open <strong>Settings</strong>, choose <strong>Accounts</strong> and pick the account: you can type another icon letter, choose its color, add a badge, or <strong>Choose</strong> your own picture. Your picture stays on your PC.</p>
 </section>
 
+<section class="card" id="pictures">
+<h2>Pictures for senders</h2>
+<p>In a Gmail or Google Workspace account, open a message from that person, click the initials beside the name, and choose <strong>Choose a picture</strong>. To go back, choose <strong>Use initials instead</strong> in the same place. The picture stays on your PC.</p>
+<p class="soft">A picture shows only when Gmail has checked that the message is really from that address. On other mail, and in accounts that aren't Google's for now, there are only initials, and the menu says why.</p>
+</section>
+
+<section class="card" id="widelist">
+<h2>A wide message list</h2>
+<p>In a large window, drag the edge between the message list and the open message to the right. When the list is wide enough, each message takes one line, with columns for <strong>From</strong>, <strong>Subject</strong> and <strong>Received</strong>. Drag it back and the cards return. Sol-Glo remembers the width.</p>
+<figure class="after">
+<img class="shot own" src="/assets/wide-list.webp" width="980" height="674" alt="A wide message list with the headings From, Subject and Received. Each message takes one line: its sender, its subject with the first words of the message, and its time or date." loading="lazy" decoding="async">
+<figcaption>One line for each message. Sample mail.</figcaption>
+</figure>
+</section>
+
+<section class="card" id="rightclick">
+<h2>Right-click a message</h2>
+<p>Right-click a message in the list to reply, forward, archive, delete, print or save it, or to <strong>find mail from this sender</strong>, to <a href="#sweep">sweep out that sender's mail</a>, or to <a href="#calendar">make an event from it</a>. Where a line has a key, the key is beside it.</p>
+<figure class="after">
+<img class="shot own" src="/assets/message-menu.webp" width="620" height="820" alt="A right-click on a message in the list, and its menu: Reply, Reply all, Forward, Archive, Delete, Mark as read, Star, Print, Save as, Find mail from this sender, Label, Move to, Report spam, Snooze, Forward as attachment, Create rule from this message, Create event from this message, Block the sender, Sweep and Show original." loading="lazy" decoding="async">
+<figcaption>The menu for one message. Sample mail.</figcaption>
+</figure>
+<p>For several messages at once, check them, then right-click one of them: you can archive, delete, mark, star, move or snooze them all. Hold <strong>Ctrl</strong> and click to check more; the message you have open counts as the first. One <strong>Undo</strong> takes back the whole step.</p>
+<figure class="after">
+<img class="shot own" src="/assets/message-menu-many.webp" width="566" height="768" alt="Three checked messages in the list, and a menu for all three: Archive, Delete, Mark as read, Mark as unread, Star, Remove star, Move to, Report spam, Snooze and Forward as attachment." loading="lazy" decoding="async">
+<figcaption>One menu for three messages. Sample mail.</figcaption>
+</figure>
+<p><strong>Save as…</strong> keeps a whole message as a file (.eml), which other mail programs can open too.</p>
+</section>
+
+<section class="card" id="sweep">
+<h2>Sweep: clear out one sender's mail</h2>
+<p>Right-click a message and choose <strong>Sweep…</strong>, or find it under <strong>…</strong> above the open message. Sol-Glo counts that sender's mail in this folder and asks what to do with it:</p>
+<ul>
+<li><strong>Move all of it</strong> out of the folder.</li>
+<li><strong>Move all of it, and any that comes later.</strong> This makes a rule.</li>
+<li><strong>Keep the newest, move the rest.</strong></li>
+<li><strong>Always move what is older than 10 days.</strong> This makes a rule too.</li>
+</ul>
+<figure class="after">
+<img class="shot own" src="/assets/sweep.webp" width="680" height="446" alt="Under the sender of a sale message: Sweep mail from Cartwhistle Deals, 1 in Inbox now and more at Gmail, counting. Four choices: Move all of it out of Inbox; Move all of it, and any that comes later; Keep the newest, move the rest; Always move what is older than 10 days. Move to: Trash. Buttons: Cancel and Sweep." loading="lazy" decoding="async">
+<figcaption>Sweep asks before it moves anything. Sample mail.</figcaption>
+</figure>
+<p>Under <strong>Move to</strong>, pick Trash, Archive or a folder. Sweep never erases mail. For a few seconds after a sweep, one <strong>Undo</strong> takes all of it back, the rule too. After that, the mail is where you sent it, and you can switch the rule off in <strong>Settings</strong>, <strong>Rules</strong>.</p>
+<p class="soft">Sweep takes mail from exactly that one address. It isn't offered in Trash, Spam, Sent, Drafts or the Outbox, for mail from your own addresses, or for an archived message that is in no folder.</p>
+</section>
+
+<section class="card" id="spam">
+<h2>Keeping a sender out of Spam</h2>
+<p>If a good message lands in Spam, move it to your inbox. Sol-Glo then offers <strong>Always keep</strong> that sender <strong>out of Spam</strong>. The offer comes only when the message is proved to come from that address, and when you move one message, not several.</p>
+<p>To see the list, or to take a sender off it, open <strong>Settings</strong>, <strong>Privacy</strong>. A rule can keep mail out of Spam too.</p>
+<p class="soft">This works for Gmail and Google Workspace accounts for now. A sender you block stays blocked. If Sol-Glo was closed for more than about a week, mail that went to Spam meanwhile stays there.</p>
+</section>
+
+<section class="card" id="mailpictures">
+<h2>Pictures in a message</h2>
+<p>Right-click a picture and choose <strong>Copy image</strong>, <strong>Save image as…</strong> or <strong>Open image</strong>. A double-click opens it in your picture viewer, unless the picture is a link: then the click opens the link.</p>
+</section>
+
+<section class="card" id="attachments">
+<h2>Attachments</h2>
+<p>Click a file in a message to open it. If Sol-Glo doesn't know its type, it asks first: choose <strong>Open anyway</strong> only if you were expecting the file. If you get many of that type, tick <strong>Don't ask again</strong>; to undo that, open <strong>Settings</strong>, <strong>Privacy</strong>. A program always asks.</p>
+<p>When a message has two or more files, <strong>Download all</strong> above them saves them all in a folder you pick. You can also drag a file to a folder, or right-click it and choose <strong>Copy file</strong>, then paste it in a folder or in another message.</p>
+<figure class="after">
+<img class="shot own" src="/assets/attachments.webp" width="680" height="416" alt="A message with two files, cabin-booking.pdf and cabin-map.png. Above them: 2 attachments, Download all. A right-click on the first file shows a menu with Open, Copy file and Save as." loading="lazy" decoding="async">
+<figcaption>Download all, and a right-click on a file. Sample mail.</figcaption>
+</figure>
+<p>To attach files to a message you're writing, copy them in a folder and press <strong>Ctrl+V</strong> in the message, or drag them onto it. Pictures you paste alone go into the text instead. A click on an attached file's name opens a copy to look at; programs don't open from there.</p>
+</section>
+
+<section class="card" id="addresses">
+<h2>To, Cc and Bcc</h2>
+<p>You can paste a whole list of addresses into To, Cc or Bcc, from a mail, a table or Outlook. Text that isn't an address stays as text, so you can mend it before you send.</p>
+<p>Double-click a name to edit it. Right-click it to copy its address, move it to another box or remove it, or drag it to another box.</p>
+<p>If Sol-Glo suggests a wrong or old address while you type, point at it and choose the <strong>×</strong> beside it. It comes back if you write to that address again.</p>
+</section>
+
+<section class="card" id="search">
+<h2>Search</h2>
+<p>Press <strong>Ctrl+K</strong>, <strong>Ctrl+E</strong> or <strong>F3</strong>, or click the search box. You can narrow a search with the filters under the box, or type them. A typed filter takes effect when you press space or Enter:</p>
+<ul>
+<li><code>from:dana</code> and <code>to:dana</code>, or a whole name in quotes: <code>from:"Dana Alvarez"</code></li>
+<li><code>has:attachment</code> and <code>is:unread</code></li>
+<li><code>in:</code> and the name of a folder or label, in quotes if it has a space: <code>in:"Home lab"</code></li>
+<li><code>after:2026-11-01</code> and <code>before:2026-12-01</code></li>
+</ul>
+</section>
+
 <section class="card" id="calendar">
 <h2>Your calendar</h2>
-<p>Sol-Glo shows the calendars of your Google, Google Workspace, Outlook.com and Microsoft 365 accounts. Switch between mail and calendar with the <strong>Mail</strong> and <strong>Calendar</strong> buttons at the top of the sidebar, or press <strong>Ctrl+Shift+1</strong> and <strong>Ctrl+Shift+2</strong>.</p>
+<p>Sol-Glo shows the calendars of your Google, Google Workspace, Outlook.com and Microsoft 365 accounts. Switch between mail and calendar with the <strong>Mail</strong> and <strong>Calendar</strong> buttons at the top of the sidebar, or press <strong>Ctrl+Shift+1</strong> and <strong>Ctrl+Shift+2</strong>. <strong>Page Up</strong> and <strong>Page Down</strong> go to the week, day or month before or after.</p>
 <p>The calendar needs your provider's permission. If you added your account before, Sol-Glo offers to <strong>sign in once more</strong>; on the sign-in page, allow the calendar.</p>
 <p>To make an event, choose <strong>New event</strong> or drag across the hours. Add people under Required or Optional to see when they're free, then choose <strong>Send</strong>. Nothing goes to anyone until you do.</p>
-<p class="soft">Reminders show while Sol-Glo is open. With Windows' Do Not Disturb on, they wait quietly in the notification center instead.</p>
+<p>Right-click an event to open it, copy it or delete it. Right-click an empty place to start a new event there. An event with nobody else in it is deleted at once, and <strong>Undo</strong> brings it back. If other people are in it, or it repeats, Sol-Glo asks first and tells you if it can't be brought back.</p>
+<figure class="after">
+<img class="shot own" src="/assets/calendar-menu.webp" width="738" height="430" alt="A right-click on an event called Team planning in the week: a menu with Open, Copy and Delete." loading="lazy" decoding="async">
+<figcaption>Right-click an event. Sample calendar.</figcaption>
+</figure>
+<p>To make a copy of an event, right-click it and choose <strong>Copy</strong>, then right-click an empty place and choose <strong>Paste</strong>. <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong> do the same, or drag the event with <strong>Ctrl</strong> held. The copy has no guests and no online meeting, and it doesn't repeat.</p>
+<p>To make an event from a message, right-click it and choose <strong>Create event from this message…</strong>, or find that under <strong>…</strong> above the open message. The subject becomes the title and the text goes into the notes. Pick the time, then save it. Nobody is invited unless you add them.</p>
+<figure class="after">
+<img class="shot own" src="/assets/event-from-message.webp" width="776" height="610" alt="A new event made from a message about an order: the subject is its title and the message is in its notes. No people are added, and the buttons are Cancel and Save." loading="lazy" decoding="async">
+<figcaption>An event made from a message. Sample mail.</figcaption>
+</figure>
+<p>A web or mail address in an event's place or notes is a link: click it to open it. While you are typing there, use <strong>Ctrl</strong> and click.</p>
+<p>For a video meeting, tick <strong>Online meeting</strong>. A Google calendar adds a Google Meet link; a Microsoft work or school calendar adds a Teams link. <strong>Join</strong> then shows on the event and on its reminder.</p>
+<p class="soft">Reminders show while Sol-Glo is open. If one comes while your PC is locked or a program fills the screen, it waits in Windows' notification center. If you turned off Sol-Glo's notifications in Windows, it shows within a minute after you're back, while Sol-Glo is running.</p>
+</section>
+
+<section class="card" id="notifications">
+<h2>Notifications</h2>
+<p>The notification of a new message has <strong>Archive</strong>, <strong>Delete</strong> and <strong>Reply</strong>. Archive and Delete work at once and leave Sol-Glo's window where it is; <strong>Undo</strong> waits for you there. When several messages come together, their notification has no buttons.</p>
+<p>A notification goes away by itself once its message is read, archived or deleted, here or on your phone.</p>
+<p>If mail that gets a notification came while you were in another program, Sol-Glo's taskbar button shows a <strong>dot</strong> until you come back. While Sol-Glo's window is closed there is no button, so there is no dot either.</p>
+<p>To turn notifications and the dot off, or to hide the sender and subject, open <strong>Settings</strong>, <strong>Notifications</strong>. To quiet one account only, open <strong>Settings</strong>, <strong>Accounts</strong>, pick it, and turn off its <strong>Notifications</strong>.</p>
+</section>
+
+<section class="card" id="weather">
+<h2>The status bar and weather</h2>
+<p>The bar along the bottom shows your mail's status and each account's unread mail. Choose what it shows, or turn it off, in <strong>Settings</strong>, <strong>Status bar</strong>.</p>
+<p>To see the weather there, open <strong>Settings</strong>, choose <strong>Weather</strong> and type your town and state or your ZIP code. For weather alerts, add your email address on the same page. Alerts cover the United States and come from the National Weather Service, which asks for the address. <strong>Clear</strong> turns the weather off again. <a href="/privacy/">What is sent, and to whom</a>.</p>
 </section>
 
 <section class="card" id="imap">
@@ -79,6 +196,12 @@ path: /help/
 </tbody>
 </table>
 <p class="soft">Because your PC may hold the only copy of POP3 mail, removing a POP3 account asks first whether to keep its mail on your PC.</p>
+</section>
+
+<section class="card" id="signin">
+<h2>Signing in again</h2>
+<p>If you change your password or your provider ends the sign-in, Sol-Glo says the account needs to sign in, in the bar along the bottom and in <strong>Settings</strong>, <strong>Accounts</strong>. Choose <strong>Sign in</strong> or <strong>Sign in again</strong> there and follow the steps.</p>
+<p>You don't need to remove the account first. Your mail, and the account's name, icon, signature and rules, stay as they are.</p>
 </section>
 
 <section class="card">
