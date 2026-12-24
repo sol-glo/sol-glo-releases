@@ -2,7 +2,7 @@
 
 The website, served by GitHub Pages from this repository's `docs/` folder. It's static HTML and CSS with two small
 scripts of its own, no tracking, no cookies, and nothing loaded from another site. The fonts, Inter and Sora, are
-served from `docs/fonts/` under the SIL Open Font License; see the OFL files beside them.
+served from `docs/fonts/` under the SIL Open Font License; see the OFL files beside them. They are cut down to Western European letters, punctuation and arrows (107 KB in place of 478): `python -m fontTools.subset <font> --unicodes="U+0020-007E,U+00A0-017F,U+0192,U+02C6,U+02DA,U+02DC,U+2010-2015,U+2018-201E,U+2020-2022,U+2026,U+2030,U+2032,U+2033,U+2039,U+203A,U+2044,U+20AC,U+2122,U+2190-2193,U+2212,U+2713,U+2715,U+FFFD" --flavor=woff2 --layout-features=kern,liga,calt,ccmp,locl,mark,mkmk --name-IDs=*`. A character outside these shows in the system's own font.
 
 ## Editing
 
