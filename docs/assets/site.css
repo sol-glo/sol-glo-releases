@@ -104,7 +104,7 @@ p, li { color: var(--text-mid); }
 .dot.violet { background: var(--link); }
 .dot.blue { background: #7DA2E8; }
 
-.shot { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--edge); }
+.shot { display: block; height: auto; border-radius: 16px; border: 1px solid var(--edge); }
 
 figure { margin: 0; }
 figcaption { margin-top: 10px; color: var(--text-soft); font-size: 14px; text-align: center; }
@@ -114,7 +114,8 @@ table.servers th, table.servers td { text-align: left; padding: 8px 12px; border
 table.servers th { color: var(--text); font-weight: 600; }
 table.moves th[scope="row"] { width: 30%; vertical-align: top; }
 .after { margin-top: 24px; }
-.shot.own { width: auto; max-width: 100%; margin: 0 auto; }
+.shot:not(.own) { width: 100%; }
+.shot.own { max-width: 100%; margin: 0 auto; }   /* its width attribute holds its place before it loads */
 .shots { align-items: start; margin: 24px 0 28px; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
 .updated { color: var(--text-dim); font-size: 14px; }
 
