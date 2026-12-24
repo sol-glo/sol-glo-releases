@@ -1,5 +1,5 @@
 // site.js must never replace What's new: the GitHub releases carry no notes, so a replaced list would read
-// "No notes" for every version (SOLREV on PR #8). The built list is the only list.
+// "No notes" for every version. The built list is the only list.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
