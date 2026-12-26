@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Use your own Google client - Sol-Glo Help</title>
+<meta name="description" content="Make your own Google client in the Google Cloud console, use it in Sol-Glo for Gmail and Google Calendar, and switch back again.">
+<link rel="canonical" href="https://sol-glo.app/help/google-client/">
+<meta name="theme-color" content="#070B14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sol-Glo">
+<meta property="og:title" content="Use your own Google client - Sol-Glo Help">
+<meta property="og:description" content="Make your own Google client in the Google Cloud console, use it in Sol-Glo for Gmail and Google Calendar, and switch back again.">
+<meta property="og:url" content="https://sol-glo.app/help/google-client/">
+<meta property="og:image" content="https://sol-glo.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sol-Glo, a free email app for Windows, showing its inbox.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Sora-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<svg class="aurora" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="sky" cx="50%" cy="0%" r="85%"><stop offset="0" stop-color="#10264A"/><stop offset="1" stop-color="#070B14"/></radialGradient></defs>
+<rect width="1440" height="900" fill="url(#sky)"/>
+<g fill="#CFE6FF" opacity="0.6"><circle cx="120" cy="80" r="1.2"/><circle cx="340" cy="40" r="1"/><circle cx="610" cy="96" r="1.4"/><circle cx="830" cy="52" r="1"/><circle cx="1090" cy="88" r="1.3"/><circle cx="1310" cy="36" r="1"/><circle cx="1220" cy="150" r="0.9"/><circle cx="470" cy="150" r="0.9"/></g>
+<path d="M0 740 L170 630 L300 700 L500 550 L690 690 L860 590 L1040 700 L1230 600 L1440 690 L1440 900 L0 900 Z" fill="#0C1426"/>
+<path d="M0 820 L220 730 L420 800 L640 710 L880 800 L1120 720 L1440 810 L1440 900 L0 900 Z" fill="#09101E"/>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap bar">
+<a class="brand" href="/" aria-label="Sol-Glo home">
+<svg aria-hidden="true" width="30" height="30" viewBox="30 22 196 196" overflow="visible"><defs><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#glow)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"><path d="M52 120 V196 a10 10 0 0 0 10 10 H194 a10 10 0 0 0 10-10 V120 M52 124 L128 172 L204 124" stroke="#5EE0D2"/><path d="M88 120 A40 40 0 0 1 168 120" stroke="#F6B860"/><path d="M73.5 100.2 L47.2 90.6 M85.8 80.2 L65.4 61.0 M105.0 66.7 L93.9 41.0 M128.0 62.0 L128.0 34.0 M151.0 66.7 L162.1 41.0 M170.2 80.2 L190.6 61.0 M182.5 100.2 L208.8 90.6" stroke="#F6B860" stroke-width="10"/></g></svg>
+<span>Sol-Glo</span>
+</a>
+<nav aria-label="Site">
+<ul class="nav">
+<li><a href="/">Home</a></li>
+<li><a href="/help/">Help</a></li>
+<li><a href="/whats-new/">What's new</a></li>
+<li><a href="/contact/">Contact</a></li>
+</ul>
+</nav>
+<a class="btn small" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
+</div>
+</header>
+<main id="main" class="wrap">
+<section class="card">
+<p class="eyebrow"><a href="/help/">Help</a></p>
+<h1>Use your own Google client</h1>
+<p class="lead">Most people don't need this. When you sign in with Google, Sol-Glo introduces itself with a <em>client</em>: an ID that Google gives to an app. You can make one of your own and let Sol-Glo use that instead.</p>
+<p>Why would you? Until Google has finished its review of Sol-Glo, only 100 people can sign in with Sol-Glo's client. Your own doesn't count toward that. It's free, and it takes a Google account and some patience with Google's pages.</p>
+<p><a href="#make">Make the client</a> · <a href="#use">Use it in Sol-Glo</a> · <a href="#week">Signed out every week?</a> · <a href="#back">Switch back</a> · <a href="#trouble">If it doesn't work</a> · <a href="#kept">Where it is kept</a></p>
+</section>
+
+<section class="card" id="make">
+<h2>Make the client</h2>
+<p>All of this happens in the <a href="https://console.cloud.google.com/">Google Cloud console</a>. Google changes its pages now and then, so a name may differ a little.</p>
+<ol class="steps">
+<li><strong>Make a project.</strong> Open the menu, then <strong>IAM &amp; Admin</strong>, <strong>Create a Project</strong>. Any name will do. Choose <strong>Create</strong>.</li>
+<li><strong>Turn on Gmail and the calendar.</strong> Open <strong>APIs &amp; Services</strong>, <strong>Library</strong>. Search for <strong>Gmail API</strong> and choose <strong>Enable</strong>. Do the same with <strong>Google Calendar API</strong> if you want your calendar in Sol-Glo.</li>
+<li><strong>Say who it is for.</strong> Open <strong>Google Auth platform</strong>, <strong>Branding</strong>, and choose <strong>Get started</strong>. Give the app a name and your email address. Under Audience, choose <strong>External</strong>. Agree to Google's policy and choose <strong>Create</strong>.</li>
+<li><strong>Let yourself in.</strong> Open <strong>Audience</strong>. Under <strong>Test users</strong>, choose <strong>Add users</strong> and type every Google address you will use in Sol-Glo. Save.</li>
+<li><strong>Make the client itself.</strong> Open <strong>Clients</strong> and choose <strong>Create client</strong>. As the application type, choose <strong>Desktop app</strong>. Give it a name and choose <strong>Create</strong>.</li>
+<li><strong>Copy the client ID and the client secret right away.</strong> Google shows the whole secret only this once. If you lose it, open the client again and add a new secret.</li>
+</ol>
+<p class="soft">The secret is like a password: don't post it or mail it to anyone, us included. Google's own pages: <a href="https://developers.google.com/workspace/guides/configure-oauth-consent">the settings for your app</a>, and <a href="https://support.google.com/cloud/answer/15549257">clients and their secrets</a>.</p>
+</section>
+
+<section class="card" id="use">
+<h2>Use it in Sol-Glo</h2>
+<ol class="steps">
+<li>Open <strong>Settings</strong>, <strong>Advanced</strong>. Beside <strong>Your own Google client</strong>, choose <strong>Set up…</strong></li>
+<li>Paste the client ID and the client secret, then choose <strong>Use this client</strong>.</li>
+<li>If you have Google accounts in Sol-Glo, it names them and asks first. Choose <strong>Sign in and switch</strong>.</li>
+<li>Your web browser opens. Sign in as the first account Sol-Glo named. Google may warn that it hasn't verified the app; this one is your own, so you can go on.</li>
+<li>Your other Google accounts are signed out now, because their sign-ins belong to the old client. Sign each one in again under <strong>Settings</strong>, <strong>Accounts</strong>.</li>
+</ol>
+<p>All of them keep their mail. If the sign-in in step 4 doesn't work, nothing changes.</p>
+</section>
+
+<section class="card" id="week">
+<h2>Signed out every week?</h2>
+<p>While your app stands on <strong>Testing</strong> at Google, each sign-in ends after 7 days. To stop that, open <strong>Google Auth platform</strong>, <strong>Audience</strong> in the console and choose <strong>Publish app</strong>. Its status is then <strong>In production</strong>. Sign in to Sol-Glo once more after that.</p>
+<p>You don't have to send your app to Google for review for this. Google then goes on warning that it isn't verified, and lets at most 100 people use it, which is plenty for one household.</p>
+</section>
+
+<section class="card" id="back">
+<h2>Switch back</h2>
+<p>Open <strong>Settings</strong>, <strong>Advanced</strong> and choose <strong>Use Sol-Glo's</strong>. It goes the same way: Sol-Glo names your accounts, you sign the first one in, then the others.</p>
+</section>
+
+<section class="card" id="trouble">
+<h2>If it doesn't work</h2>
+<ul>
+<li><strong>"That is not a Google client ID."</strong> The ID ends in <code>.apps.googleusercontent.com</code>. Copy it again, whole.</li>
+<li><strong>Google says access is blocked, or that the app is being tested.</strong> The address you signed in with isn't among the test users. Add it under Audience.</li>
+<li><strong>Google says "invalid_client", or the sign-in times out.</strong> The client ID is wrong, or the client was deleted. Compare it with the one in the console.</li>
+<li><strong>The sign-in doesn't finish, or no calendar comes.</strong> Check in the console's Library that the Gmail API and the Google Calendar API are on, in the same project as the client.</li>
+</ul>
+<p>Still stuck? Write to <a href="mailto:support@sol-glo.app">support@sol-glo.app</a>, and tell us the words you see. Leave the client secret out.</p>
+</section>
+
+<section class="card" id="kept">
+<h2>Where it is kept</h2>
+<p>The client secret is kept in Windows' secure store, where Sol-Glo keeps your sign-ins, and never in a file. The client ID is in Sol-Glo's data folder on your PC. Neither goes into the log, and Settings shows only the start and the end of the ID.</p>
+</section>
+</main>
+<footer class="foot">
+<div class="wrap bar">
+<span class="copy">© 2026 Handi-CaT LLC. All rights reserved.</span>
+<a href="/help/">Help</a>
+<a href="/whats-new/">What's new</a>
+<a href="/privacy/">Privacy</a>
+<a href="/terms/">Terms</a>
+<a href="/contact/">Contact</a>
+<a href="https://github.com/sol-glo/sol-glo-releases/releases">Releases</a>
+</div>
+</footer>
+</body>
+</html>

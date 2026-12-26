@@ -32,7 +32,7 @@ NAV = [("/", "Home"), ("/help/", "Help"), ("/whats-new/", "What's new"), ("/cont
 API = "https://api.github.com"
 # Hosts a link (<a href>) may lead to. Matched exactly: "github.com" does not admit "github.com.evil.example".
 LINK_HOSTS = {"github.com", "sol-glo.app", "account.microsoft.com", "myaccount.google.com", "developers.google.com",
-              "support.microsoft.com", "help.yahoo.com", "login.yahoo.com"}
+              "support.microsoft.com", "help.yahoo.com", "login.yahoo.com", "console.cloud.google.com", "support.google.com"}
 MAILTO = {"mailto:support@sol-glo.app"}
 CSP_META = '<meta http-equiv="Content-Security-Policy" content="{{csp}}">'
 LAYOUT_VALUES = {"{{url}}"}  # the canonical link, which build() fills with this site's own address
