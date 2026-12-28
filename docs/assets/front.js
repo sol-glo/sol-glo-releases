@@ -659,16 +659,17 @@ function press(b) {
   a.onended = end; a.play().catch(end);
 }
 /* ---- the page's own music, "Soft Day": from the first click on the front, or by its button ---- */
-let bed = null, bedWant = true, bedGo = 0, bedAt = 0;
+let bed = null, bedWant = true, bedGo = 0, bedAt = 0, bedGoal = 0;
 /* Fades to v. The level is counted here and never read back from the player: on an iPhone a page cannot set the volume, and
    it always reads 1. */
 function bedTo(v, atOnce) {
   clearInterval(bedGo);
   if (!bed) return;
   const mark = (on) => $("mu").setAttribute("aria-pressed", on);
+  bedGoal = v;
   if (!v) mark(false);
   if (atOnce) { bed.volume = bedAt = 0; bed.pause(); return; }
-  if (v) bed.play().then(() => mark(true)).catch(() => mark(false));
+  if (v) bed.play().then(() => mark(bedGoal > 0)).catch(() => mark(false));     // it may have been turned off while it still loaded
   bedGo = setInterval(() => {
     const d = v - bedAt, there = Math.abs(d) < .02;
     bed.volume = bedAt = there ? v : clamp(bedAt + Math.sign(d) * .015, 0, 1);
