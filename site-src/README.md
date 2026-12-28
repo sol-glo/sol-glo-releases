@@ -34,8 +34,9 @@ hour), `site-src/static/assets/front.js` (the show) and the files in `docs/asset
   "Soft Day" is there twice, as Ogg and as M4A for browsers without Ogg.
 - **Stillness.** Less motion wished, or paused: everything stands. Out of sight or in a hidden tab nothing moves or plays.
   Without script, or without `front.js`, the page shows a scene, the words, the app's picture and the download.
-- **The version.** `data-version` is filled in from the newest entry on What's new. Until 0.2.4 rain plays Chopin and fog
-  Satie, from 0.2.5 the other way round, and the words follow.
+- **The version.** `data-version` is filled in from the newest entry on What's new. `SINCE` at the top of `front.js` says
+  from which version on the app does a thing: which song rain and fog play, and whether rain and snow fall behind the mail
+  too. The show and its words follow by themselves; if a thing comes later than planned, only its number there moves.
 - **No inline styles**, not in the page and not in what the script writes: the policy refuses them. Set them by `.style`.
 - To look at one chapter: `/?h=19#weather` (the hour, then `open`, `hours`, `places`, `weather`, `hour`, `flight`, `song`
   or `all`).

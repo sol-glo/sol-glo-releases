@@ -12,10 +12,15 @@ let calm = wish.matches;                         // nothing moves: the visitor w
 const OWN = first.own;
 const R = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* ---- the songs of the version that is out: until 0.2.4 rain played Chopin and fog Satie, from 0.2.5 the other way round ---- */
+/* ---- true for the version that is out: from which version on the app does a thing. The one place for these numbers ---- */
+const SINCE = {
+  satieForRain: "0.2.5",       // rain plays Satie and fog Chopin; before it, the other way round
+  fallsBehindMail: "0.2.6"     // rain and snow fall behind the mail too; before it, only behind the forecast
+};
 const since = (v, w) => { const a = v.split(".").map(Number), b = w.split(".").map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
 const SATIE = ["Gymnopédie No. 1", "gymnopedie"], CHOPIN = ["Prelude “Raindrop”", "raindrop"];
-const satieForRain = since(front.dataset.version || "0.2.4", "0.2.5");
+const OUT = front.dataset.version || "0.2.4", satieForRain = since(OUT, SINCE.satieForRain), fallsBehindMail = since(OUT, SINCE.fallsBehindMail);
+const behindMail = (k) => { weather(fallsBehindMail ? k : null); if (fallsBehindMail && k !== "snow") wetGlass(); };
 const RAIN = satieForRain ? SATIE : CHOPIN, FOG = satieForRain ? CHOPIN : SATIE;
 
 /* ---- the drawings: weather signs, seals, letters, the app's own signs ---- */
@@ -404,7 +409,7 @@ ${seg(18, 146, 150, "Rain or snow", "85%", "w1")}${seg(212, 146, 150, "Gusts", "
   b: () => {
     let d = "";
     for (let i = 0; i <= 96; i++) d += (i ? "L" : "M") + hx(i / 4).toFixed(1) + " " + ty(deg(i / 4)).toFixed(1);
-    return `<svg class="lv" viewBox="0 0 594 350" id="f-dayc" role="slider" tabindex="-1" aria-label="Hour of the forecast" aria-valuemin="0" aria-valuemax="24"><g aria-hidden="true"><text x="18" y="32" class="hd">Today</text><text x="576" y="32" text-anchor="end" id="f-dl" class="f" font-size="17">Now</text>
+    return `<svg class="lv" viewBox="0 0 594 350" id="f-dayc" role="slider" tabindex="-1" aria-hidden="true" aria-label="Hour of the forecast" aria-valuemin="0" aria-valuemax="24"><g aria-hidden="true"><text x="18" y="32" class="hd">Today</text><text x="576" y="32" text-anchor="end" id="f-dl" class="f" font-size="17">Now</text>
 <rect x="34" y="50" width="526" height="13" rx="6.5" fill="url(#f-sk)"/><circle id="f-dsun" cy="56.5" r="9" fill="#ffd27a" stroke="#0e172b" stroke-width="2.5"/>
 ${Array.from({ length: 24 }, (_, i) => `<rect class="ch" x="${hx(i) + 3}" width="16" y="${236 - lerpA(CH, i + .5) * .72}" height="${lerpA(CH, i + .5) * .72}" fill="#4f9bf0" opacity=".34"/>`).join("")}
 <path d="${d}L${hx(24)} 236L${hx(0)} 236Z" fill="url(#f-ar)"/><path d="${d}" fill="none" stroke="#e9d3b0" stroke-width="3"/>
@@ -463,7 +468,7 @@ dayc.onkeydown = (e) => {
 let cardsOn = false;
 function cards(show) {
   if (show === cardsOn) return;
-  cardsOn = show; dayc.tabIndex = show ? 0 : -1;
+  cardsOn = show; dayc.tabIndex = show ? 0 : -1; dayc.setAttribute("aria-hidden", !show);
   [...$("cards").children].forEach((e, i) => {
     for (const a of e.getAnimations()) a.cancel();
     dayc.style.pointerEvents = show ? "" : "none";
@@ -629,9 +634,9 @@ function arrive(m) {
 let audio = null;
 const SONGS = [
   ["sun", "Clear", "Soft Day", "soft-day-short", () => { scene(null); weather(null); to(9.5); }],
-  ["rain", "Rain", ...RAIN, () => { scene("wet"); weather("rain"); wetGlass(); }],
-  ["storm", "Storm", "The Storm, “Pastoral”", "storm", () => { scene("wet"); weather("storm"); wetGlass(); if (calm) return; flash = 1; after(5200, () => { flash = .9; wake(); }); after(11500, () => { flash = 1; wake(); }); }],
-  ["snow", "Snow", "Winter, first movement", "winter", () => { scene("snow"); weather("snow"); }],
+  ["rain", "Rain", ...RAIN, () => { scene("wet"); behindMail("rain"); }],
+  ["storm", "Storm", "The Storm, “Pastoral”", "storm", () => { scene("wet"); behindMail("storm"); if (calm || !fallsBehindMail) return; flash = 1; after(5200, () => { flash = .9; wake(); }); after(11500, () => { flash = 1; wake(); }); }],
+  ["snow", "Snow", "Winter, first movement", "winter", () => { scene("snow"); behindMail("snow"); }],
   ["fog", "Fog", ...FOG, () => { weather(null); scene(null); to(6.2); }]
 ];
 function hush(atOnce) {
@@ -654,17 +659,20 @@ function press(b) {
   a.onended = end; a.play().catch(end);
 }
 /* ---- the page's own music, "Soft Day": from the first click on the front, or by its button ---- */
-let bed = null, bedWant = true, bedGo = 0;
+let bed = null, bedWant = true, bedGo = 0, bedAt = 0;
+/* Fades to v. The level is counted here and never read back from the player: on an iPhone a page cannot set the volume, and
+   it always reads 1. */
 function bedTo(v, atOnce) {
   clearInterval(bedGo);
   if (!bed) return;
   const mark = (on) => $("mu").setAttribute("aria-pressed", on);
-  if (atOnce) { bed.volume = 0; bed.pause(); return; }
-  if (v) bed.play().then(() => mark(true)).catch(() => {});
+  if (!v) mark(false);
+  if (atOnce) { bed.volume = bedAt = 0; bed.pause(); return; }
+  if (v) bed.play().then(() => mark(true)).catch(() => mark(false));
   bedGo = setInterval(() => {
-    const d = v - bed.volume;
-    if (Math.abs(d) >= .02) { bed.volume = clamp(bed.volume + Math.sign(d) * .015, 0, 1); return; }
-    bed.volume = v; clearInterval(bedGo); if (!v) { bed.pause(); mark(false); }
+    const d = v - bedAt, there = Math.abs(d) < .02;
+    bed.volume = bedAt = there ? v : clamp(bedAt + Math.sign(d) * .015, 0, 1);
+    if (there) { clearInterval(bedGo); if (!v) bed.pause(); }
   }, 40);
 }
 function bedStart() {
@@ -741,8 +749,8 @@ const ACT = {
     after(1500, () => go("coast", "Flower coast", "sun")); after(4700, () => { go("farm", "Prairie farm", "sun"); look(4); }); after(7900, () => { go("village", "Night village", "night"); look(3); });
   },
   weather() {
-    stand("right"); say(N[3], "left"); scene("wet"); weather("rain"); wetGlass(); temp("rain"); clear(.35); moment(NOWH);
-    const step = () => { app.classList.add("bare"); cards(true); };
+    stand("right"); say(N[3], "left"); scene("wet"); behindMail("rain"); temp("rain"); clear(.35); moment(NOWH);
+    const step = () => { app.classList.add("bare"); cards(true); if (!fallsBehindMail) { weather("rain"); wetGlass(); } };
     if (calm) { step(); return; }
     after(2900, () => $("temp").classList.add("hot")); after(3900, step);
     after(10200, () => { scene("snow", 1); weather("snow"); temp("snow"); glide(0, 1, 1500, (p) => moment(NOWH, { t: 43 - 16 * p, g: 16 - 6 * p, c: 85, w: p < .5 ? ["rain", "Rain"] : ["snow", "Snow"], dir: 250 + 70 * p })); });
@@ -829,7 +837,14 @@ function tell(i, hand, sunHeld) {
     if (!auto) { after(45000, settle); return; }
     fill(N[i].ms);
     after(2500, () => { if (N[i + 1]) fetchFor(N[i + 1].k); });
-    after(N[i].ms, () => { if (!auto || me !== turn) return; if (i + 1 < N.length) tell(i + 1); else finale(); });
+    // Whoever has gone by keyboard to a thing that goes with its chapter keeps it: the show waits, and after a while it rests there.
+    let waited = 0;
+    const next = () => {
+      if (!auto || me !== turn) return;
+      if (document.activeElement?.closest(".sgs, #f-dayc, #f-sun")) { if (++waited > 45) { stop(); settle(); } else after(1000, next); return; }
+      if (i + 1 < N.length) tell(i + 1); else finale();
+    };
+    after(N[i].ms, next);
   };
   if (ms) after(ms * .8, go); else go();
 }

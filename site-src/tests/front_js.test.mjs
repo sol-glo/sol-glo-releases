@@ -17,3 +17,30 @@ test("the words name the composer that rain plays", () => {
   assert.match(source, /const RAIN = satieForRain \? SATIE : CHOPIN, FOG = satieForRain \? CHOPIN : SATIE;/);
   assert.match(source, /\$\{satieForRain \? "Satie" : "Chopin"\} for rain/);
 });
+
+// "Soft Day" by its button, against a player whose volume can be set and one where it always reads 1 (an iPhone).
+const bedCode = source.slice(source.indexOf("let bed = null"), source.indexOf("function bedStart()"));
+for (const [name, fixed] of [["the volume can be set", false], ["the volume always reads 1", true]]) {
+  test(`the music comes and goes when ${name}`, async () => {
+    let level = 0, id = 0; const timers = new Map();   // the steps are taken by hand, so that no clock decides
+    const player = { paused: true, play() { this.paused = false; return Promise.resolve(); }, pause() { this.paused = true; },
+      get volume() { return fixed ? 1 : level; }, set volume(v) { if (!fixed) level = v; } };
+    const button = {}, $ = () => ({ setAttribute: (k, v) => { button[k] = v; } });
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const every = (f) => { timers.set(++id, f); return id; }, end = (i) => timers.delete(i);
+    const bedTo = Function("$", "clamp", "setInterval", "clearInterval", "player", bedCode + "bed = player; return (v, now) => { bedTo(v, now); };")($, clamp, every, end, player);
+    const wait = async () => { for (let i = 0; i < 100; i++) { for (const f of [...timers.values()]) f(); await null; } };
+    bedTo(.4); await wait();
+    assert.equal(player.paused, false); assert.equal(button["aria-pressed"], true);
+    if (!fixed) assert.equal(level, .4);
+    bedTo(0); assert.equal(button["aria-pressed"], false, "the button shows it at once"); await wait();
+    assert.equal(player.paused, true, "it stops"); assert.equal(timers.size, 0, "no timer goes on");
+    bedTo(.4); await wait(); bedTo(0, true);
+    assert.equal(player.paused, true, "at once, when the tab is hidden"); assert.equal(button["aria-pressed"], false);
+  });
+}
+
+test("the numbers of the versions stand in one place", () => {
+  assert.equal((source.match(/"\d+\.\d+\.\d+"/g) || []).length, 3, "the two in SINCE, and what counts when the page names none");
+  assert.doesNotMatch(source.slice(source.indexOf("const SONGS")), /\d+\.\d+\.\d+"/);
+});
