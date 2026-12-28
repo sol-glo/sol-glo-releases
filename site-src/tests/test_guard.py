@@ -69,6 +69,44 @@ class Guard(unittest.TestCase):
         self.assertIn(build.CSP_META, layout)
         self.assertEqual(build.check(layout, "layout.html", layout=True), [])
 
+class Front(unittest.TestCase):
+    """The moving front of Home: only Home may play sound, and its own files keep to the site's rules."""
+
+    @classmethod
+    def setUpClass(cls):
+        subprocess.run([sys.executable, str(SRC / "build.py")], capture_output=True, check=True)
+        cls.docs = SRC.parent / "docs"
+        cls.home = (cls.docs / "index.html").read_text(encoding="utf-8")
+        cls.code = [(cls.docs / "assets" / n).read_text(encoding="utf-8") for n in ("front.js", "front-first.js")]
+
+    def test_only_home_may_play_sound_and_only_its_own(self):
+        for page in self.docs.rglob("*.html"):
+            policy = re.search(r'Content-Security-Policy" content="([^"]*)"', page.read_text(encoding="utf-8")).group(1)
+            with self.subTest(page.relative_to(self.docs).as_posix()):
+                self.assertEqual("; media-src 'self';" in policy, page == self.docs / "index.html")
+                self.assertNotIn("unsafe", policy)
+
+    def test_no_inline_style_and_nothing_from_elsewhere(self):
+        self.assertNotRegex(self.home, r"<style|\sstyle=")
+        for code in self.code:
+            self.assertNotRegex(code, r"""style=["'\\]|setAttribute\(\s*["']style|https?:|//[a-z0-9-]+\.[a-z]{2,}|\beval\b|localStorage|sessionStorage|\.cookie""")
+
+    def test_every_file_the_front_names_is_there(self):
+        names = set(re.findall(r'data-scene="([\w-]+)"', self.code[0])) | {"lakeside-" + h for h in ("night", "dawn", "day", "evening")}
+        names |= {"coast-summer-day", "farm-evening", "village-summer-night", "lakeside-even-wet", "lakeside-even-snow"}
+        files = [f"{n}{cut}.webp" for n in names if "$" not in n for cut in ("", "-m", "-p")]
+        files += [f"{n}.mp3" for n in ("raindrop", "gymnopedie", "storm", "winter", "soft-day-short")] + ["soft-day.ogg", "soft-day.m4a", "icon.svg", "c-rain-chip.webp", "c-rain-d.webp"]
+        files += [f"app-inbox-{t}{cut}.webp" for t in ("day", "evening") for cut in ("", "-m")]
+        for f in files:
+            with self.subTest(f):
+                self.assertTrue((self.docs / "assets" / "front" / f).is_file())
+
+    def test_one_heading_and_the_version_that_is_out(self):
+        self.assertEqual(len(re.findall(r"<h1\b", self.home)), 1)
+        newest = build.VERSION.search((self.docs / "whats-new" / "index.html").read_text(encoding="utf-8")).group(1)
+        self.assertIn(f'data-version="{newest}"', self.home)
+        self.assertNotIn("{{", self.home)
+
 class SignInPage(unittest.TestCase):
     """The Yahoo hand-back page handles a sign-in code, so it carries nothing else that navigates."""
 

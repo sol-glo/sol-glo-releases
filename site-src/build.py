@@ -11,6 +11,12 @@ Each page in site-src/pages/ starts with header lines, a blank line, then its HT
     connect: none           optional: the page may make no network request at all (default: the GitHub API only)
     robots: noindex         optional: kept out of search engines and the sitemap
     chrome: none            optional: no header or footer, and no link but to /help/ (the sign-in hand-back page)
+    first: /a.js            optional: one small script that runs before the page is drawn (Home's front)
+    styles: /a.css          optional: the page's own stylesheet, after site.css
+    media: self             optional: the page may play this site's own sound files (default: none at all)
+    wide: yes               optional: the page brings its own .wrap, so that a part of it may fill the window
+
+  {{version}} in a page becomes the newest version on What's new, which is the one that is out.
 
 The header, the aurora and the footer come from layout.html. Files in site-src/static/ are copied to docs/ as is.
 No tracking and nothing from another site. Two locks make that so:
@@ -31,10 +37,11 @@ CHROME = re.compile(r"<!--chrome-->\n(.*?)<!--/chrome-->\n", re.S)
 NAV = [("/", "Home"), ("/help/", "Help"), ("/whats-new/", "What's new"), ("/contact/", "Contact")]
 API = "https://api.github.com"
 # Hosts a link (<a href>) may lead to. Matched exactly: "github.com" does not admit "github.com.evil.example".
-LINK_HOSTS = {"github.com", "sol-glo.app", "account.microsoft.com", "myaccount.google.com", "developers.google.com",
+LINK_HOSTS = {"github.com", "peritune.com", "creativecommons.org", "sol-glo.app", "account.microsoft.com", "myaccount.google.com", "developers.google.com",
               "support.microsoft.com", "help.yahoo.com", "login.yahoo.com", "console.cloud.google.com", "support.google.com"}
 MAILTO = {"mailto:support@sol-glo.app"}
 CSP_META = '<meta http-equiv="Content-Security-Policy" content="{{csp}}">'
+VERSION = re.compile(r"<h2>Sol-Glo (\d+\.\d+\.\d+)<")
 LAYOUT_VALUES = {"{{url}}"}  # the canonical link, which build() fills with this site's own address
 
 REFUSED = [(r"<\s*script\b", "a script"), (r"<\s*iframe\b", "a frame"), (r"<\s*frame\b", "a frame"),
@@ -93,10 +100,10 @@ def bare_check(text, name):
     return [f"{name}: a page without the header and footer may link only to /help/: {x}" for x in found]
 
 
-def csp(scripts, connect):
+def csp(scripts, connect, media=None):
     script_src = "'self'" if scripts else "'none'"
     return ("default-src 'none'; script-src " + script_src + "; style-src 'self'; img-src 'self'; font-src 'self'; "
-            "connect-src " + ("'none'" if connect == "none" else API) + "; object-src 'none'; base-uri 'none'; form-action 'none'")
+            "connect-src " + ("'none'" if connect == "none" else API) + ("; media-src 'self'" if media == "self" else "") + "; object-src 'none'; base-uri 'none'; form-action 'none'")
 
 
 def build():
@@ -110,6 +117,7 @@ def build():
             dst = OUT / src.relative_to(static)
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dst)
+    version = VERSION.search((ROOT / "pages" / "9-whats-new.html").read_text(encoding="utf-8")).group(1)
     for page in sorted((ROOT / "pages").glob("*.html")):
         head, body = page.read_text(encoding="utf-8").split("\n\n", 1)
         meta = dict(line.split(": ", 1) for line in head.splitlines())
@@ -118,7 +126,13 @@ def build():
         scripts = meta.get("scripts", "/assets/site.js").split()
         if scripts == ["none"]:
             scripts = []
-        for s in scripts:
+        first, styles = meta.get("first", "").split(), meta.get("styles", "").split()
+        for s in styles:
+            if not re.fullmatch(r"/[\w/.-]+\.css", s) or not (OUT / s.lstrip("/")).is_file():
+                problems.append(f"{page.name}: stylesheet {s!r} is not a file of this site")
+            else:
+                problems += check((OUT / s.lstrip("/")).read_text(encoding="utf-8"), s)
+        for s in scripts + first:
             if not re.fullmatch(r"/[\w/.-]+\.js", s) or not (OUT / s.lstrip("/")).is_file():
                 problems.append(f"{page.name}: script {s!r} is not a file of this site")
         nav = "\n".join(
@@ -129,10 +143,13 @@ def build():
                       .replace("{{description}}", html.escape(meta["description"]))
                       .replace("{{url}}", html.escape(url))
                       .replace("{{robots}}", '<meta name="robots" content="noindex">\n' if robots == "noindex" else "")
-                      .replace("{{csp}}", csp(scripts, meta.get("connect")))
+                      .replace("{{csp}}", csp(scripts, meta.get("connect"), meta.get("media")))
+                      .replace("{{styles}}", "".join(f'<link rel="stylesheet" href="{s}">\n' for s in styles)
+                               + "".join(f'<script src="{s}"></script>\n' for s in first))
+                      .replace("{{main}}", "wide" if meta.get("wide") == "yes" else "wrap")
                       .replace("{{scripts}}", "".join(f'<script src="{s}" defer></script>\n' for s in scripts))
                       .replace("{{nav}}", nav)
-                      .replace("{{body}}", body.strip()))
+                      .replace("{{body}}", body.strip().replace("{{version}}", version)))
         if meta.get("chrome") == "none":
             # A page that handles a sign-in code carries nothing else that navigates: no header, no footer,
             # and no link but to this site's Help.

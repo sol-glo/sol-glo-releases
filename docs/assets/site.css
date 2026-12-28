@@ -180,4 +180,4 @@ code { font: 14px/1.4 ui-monospace, Consolas, monospace; color: var(--text); bac
 .copyrow .btn { cursor: pointer; font-family: inherit; }
 [hidden] { display: none !important; }
 
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html:not(.front-moves) * { animation: none !important; transition: none !important; } }   /* front-moves: they pressed Play on Home */

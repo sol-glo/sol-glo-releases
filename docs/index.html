@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; media-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Sol-Glo: all your email in one calm inbox</title>
+<title>Sol-Glo: a free email app for Windows</title>
 <meta name="description" content="Sol-Glo is a free email app for Windows. Gmail, Google Workspace, Outlook.com, Yahoo and other IMAP or POP3 mail in one place. No ads, no tracking, no servers in between.">
 <link rel="canonical" href="https://sol-glo.app/">
 <meta name="theme-color" content="#070B14">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sol-Glo">
-<meta property="og:title" content="Sol-Glo: all your email in one calm inbox">
+<meta property="og:title" content="Sol-Glo: a free email app for Windows">
 <meta property="og:description" content="Sol-Glo is a free email app for Windows. Gmail, Google Workspace, Outlook.com, Yahoo and other IMAP or POP3 mail in one place. No ads, no tracking, no servers in between.">
 <meta property="og:url" content="https://sol-glo.app/">
 <meta property="og:image" content="https://sol-glo.app/assets/og.png">
@@ -24,7 +24,10 @@
 <link rel="preload" href="/fonts/Inter-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Sora-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/front.css">
+<script src="/assets/front-first.js"></script>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/front.js" defer></script>
 </head>
 <body>
 <svg class="aurora" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
@@ -52,20 +55,33 @@
 <a class="btn small" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download</a>
 </div>
 </header>
-<main id="main" class="wrap">
-<section class="card hero">
-<p class="eyebrow">Free email app for Windows</p>
-<h1>All your email, <span class="glow">one calm inbox</span>.</h1>
-<p class="lead">Gmail, Google Workspace, Outlook.com, Yahoo and other IMAP or POP3 accounts, together in one app on your PC. Free, with no ads and no tracking.</p>
-<div class="actions">
-<a class="btn big" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+<main id="main" class="wide">
+<section id="front" aria-label="Meet Sol-Glo" data-version="0.2.4">
+<a class="skip" href="#more">Skip the moving pictures</a>
+<div class="first">
+<p class="kick">Free email app for Windows</p>
+<h1>Sol-Glo</h1>
+<p class="lede">Your mail, on glass, in your colors, in front of the weather outside your window.</p>
 </div>
-<p class="relline"><span data-release="version date setup-size">Windows 10 and 11, 64-bit</span> · <a href="/download/">Portable zip and requirements</a> · <a href="/whats-new/">What's new</a></p>
+<img class="plain" loading="lazy" src="/assets/front/app-inbox-day-m.webp" width="1280" height="720" alt="Sol-Glo's inbox on glass in front of a lake by day: accounts and folders on the left, the message list in the middle, an open message on the right. The names and messages are made up.">
+<div id="f-world"></div>
+<div class="scrim" id="f-sl"></div><div class="scrim" id="f-sr"></div><div class="scrim" id="f-st"></div>
+<div id="f-stage"></div>
+<div id="f-talk"></div>
+<p id="f-told" aria-live="polite"></p>
+<div id="f-foot">
+<div id="f-bar">
+<div id="f-tabs" role="group" aria-label="Chapters"></div>
+<button type="button" id="f-pp" hidden><svg class="halt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+<button type="button" id="f-mu" aria-pressed="false" aria-label="Music: Soft Day by PeriTune" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.6"/><circle cx="16.5" cy="16" r="2.6"/></svg><u><i></i><i></i><i></i></u></button>
+<a class="b" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe">Download for Windows</a>
+</div>
+<p class="line"><span data-release="version date setup-size">Windows 10 and 11, 64-bit</span><span class="hide"> · <a href="/download/">Portable zip and requirements</a> · </span><span class="ways"><a href="/whats-new/">What's new</a> · <a href="/help/">Help</a> · <a href="#more">More below</a></span></p>
+</div>
+<canvas id="f-fx" aria-hidden="true"></canvas>
+<i id="f-mark"></i>
 </section>
-<figure class="card">
-<img class="shot" src="/assets/inbox.webp" width="1440" height="810" alt="Sol-Glo's inbox: mailboxes and labels on the left, the message list in the middle, an open order-shipped message on the right, and the status bar with the weather along the bottom. A cabin by a lake stands behind it all, in the morning, and shows through the list and the message." fetchpriority="high" decoding="async">
-<figcaption>Sample mail: the names and messages are made up.</figcaption>
-</figure>
+<div id="more" class="wrap">
 <section class="card works" aria-label="Works with">
 <p class="eyebrow">Works with</p>
 <ul class="chips">
@@ -78,8 +94,8 @@
 <p>Open the forecast, and the weather of your place falls behind it, day and night: rain with its rings on the water, snow, hail, lightning, fog, and drops on the glass. On a PC with a graphics card the trees sway with the wind.</p>
 <p>It rests when nobody looks, and with Calm in Settings &gt; Motion the view stands still. Until you set a place, Sol-Glo asks nobody about the weather.</p>
 </div>
-<figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/falls-rain-still.webp"><img class="shot" src="/assets/falls-rain.webp" width="960" height="600" alt="The forecast over Lakeside in the rain: slanting streaks fall in front of the lake and the trees, rings open on the water, and drops hang on the glass. On the cards: 43 degrees, rain until about 1 PM." loading="lazy" decoding="async"></picture><figcaption>Rain at Lakeside. Sample weather.</figcaption></figure>
-<figure class="after"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/falls-snow-still.webp"><img class="shot" src="/assets/falls-snow.webp" width="960" height="600" alt="The forecast over Lakeside in the snow: flakes drift down in front of the white shore and the bare trees. On the cards: 27 degrees, snow until about 1 PM." loading="lazy" decoding="async"></picture><figcaption>Snow at Lakeside. Sample weather.</figcaption></figure>
+<figure class="late"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/falls-rain-still.webp"><img class="shot" src="/assets/falls-rain.webp" width="960" height="600" alt="The forecast over Lakeside in the rain: slanting streaks fall in front of the lake and the trees, rings open on the water, and drops hang on the glass. On the cards: 43 degrees, rain until about 1 PM." loading="lazy" decoding="async"></picture><figcaption>Rain at Lakeside. Sample weather.</figcaption></figure>
+<figure class="after late"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/falls-snow-still.webp"><img class="shot" src="/assets/falls-snow.webp" width="960" height="600" alt="The forecast over Lakeside in the snow: flakes drift down in front of the white shore and the bare trees. On the cards: 27 degrees, snow until about 1 PM." loading="lazy" decoding="async"></picture><figcaption>Snow at Lakeside. Sample weather.</figcaption></figure>
 </section>
 <section class="card">
 <div class="text">
@@ -286,6 +302,11 @@
 <a class="btn quiet" href="/help/">How to add your accounts</a>
 </div>
 </section>
+<section class="card">
+<h2>About the front of this page</h2>
+<p class="soft">The window in the show is a likeness of the app; the picture it ends on and two cards of its forecast are the app itself. The names, messages and weather are made up. Music: “<a href="https://peritune.com/blog/2019/01/27/soft_day/">Soft Day</a>” by PeriTune, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted, and shortened for the song button. The other pieces, all shortened, are recordings in the public domain: Satie, played by Robin Alciatore; Chopin, by Giorgi Latsabidze; Vivaldi, by The Modena Chamber Orchestra; Beethoven, by way of Musopen.</p>
+</section>
+</div>
 </main>
 <footer class="foot">
 <div class="wrap bar">
