@@ -44,3 +44,14 @@ test("the numbers of the versions stand in one place", () => {
   assert.equal((source.match(/"\d+\.\d+\.\d+"/g) || []).length, 3, "the two in SINCE, and what counts when the page names none");
   assert.doesNotMatch(source.slice(source.indexOf("const SONGS")), /\d+\.\d+\.\d+"/);
 });
+
+test("music that is turned off while it still loads leaves its button off", async () => {
+  let loaded;
+  const player = { paused: true, volume: 0, play() { this.paused = false; return new Promise((r) => { loaded = r; }); }, pause() { this.paused = true; } };
+  const button = {}, $ = () => ({ setAttribute: (k, v) => { button[k] = v; } }), timers = new Map(); let id = 0;
+  const bedTo = Function("$", "clamp", "setInterval", "clearInterval", "player", bedCode + "bed = player; return bedTo;")($, (v, a, b) => Math.max(a, Math.min(b, v)), (f) => { timers.set(++id, f); return id; }, (i) => timers.delete(i), player);
+  bedTo(.4); bedTo(0);
+  for (let i = 0; i < 100; i++) for (const f of [...timers.values()]) f();
+  loaded(); await null; await null;
+  assert.equal(player.paused, true); assert.equal(button["aria-pressed"], false);
+});
