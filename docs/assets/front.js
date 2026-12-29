@@ -15,7 +15,7 @@ const R = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a
 /* ---- true for the version that is out: from which version on the app does a thing. The one place for these numbers ---- */
 const SINCE = {
   satieForRain: "0.2.5",       // rain plays Satie and fog Chopin; before it, the other way round
-  fallsBehindMail: "0.2.6"     // rain and snow fall behind the mail too; before it, only behind the forecast
+  fallsBehindMail: "9.0.0"     // rain and snow fall behind the mail too; before it, only behind the forecast. No version has it yet: its number goes in here with it
 };
 const since = (v, w) => { const a = v.split(".").map(Number), b = w.split(".").map(Number); for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
 const SATIE = ["Gymnopédie No. 1", "gymnopedie"], CHOPIN = ["Prelude “Raindrop”", "raindrop"];
