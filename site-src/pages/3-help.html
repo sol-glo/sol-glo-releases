@@ -142,7 +142,7 @@ path: /help/
 <img class="shot own" src="/assets/attachments.webp" width="680" height="416" alt="A message with two files, cabin-booking.pdf and cabin-map.png. Above them: 2 attachments, Download all. A right-click on the first file shows a menu with Open, Copy file and Save as." loading="lazy" decoding="async">
 <figcaption>Download all, and a right-click on a file. Sample mail.</figcaption>
 </figure>
-<p>To attach files to a message you're writing, copy them in a folder and press <strong>Ctrl+V</strong> in the message, or drag them onto it. Pictures you paste alone go into the text instead. A click on an attached file's name opens a copy to look at; programs don't open from there.</p>
+<p>To attach files to a message you're writing, copy them in a folder and press <strong>Ctrl+V</strong> in the message, or drag them onto it. Pictures you paste alone go into the text instead. From version 0.2.9 on, click a picture in the text and drag a corner to make it smaller; the picture is still sent whole. A click on an attached file's name opens a copy to look at; programs don't open from there.</p>
 <p>A file that says <strong>Getting…</strong> is still being read, from OneDrive or a network folder perhaps. If you press Send then, Sol-Glo tells you so and sends nothing; press it again once the file is in. If a file can't be read, choose <strong>Try again</strong> on it.</p>
 <figure class="after">
 <img class="shot own" src="/assets/getting.webp" width="780" height="440" alt="A message being written, with two files: Packing list.pdf, 84 KB, and Cabin photos.zip, Getting…. Under them a line: Cabin photos.zip is still being attached. Send again in a moment." loading="lazy" decoding="async">
@@ -169,13 +169,28 @@ path: /help/
 <li><code>after:2026-11-01</code> and <code>before:2026-12-01</code></li>
 </ul>
 <p>In a Gmail or Google Workspace account, the last line of the results offers to search <strong>all of Gmail</strong>, for mail that isn't on your PC. In any other account, Outlook.com and Microsoft 365 among them, a search looks at the mail on your PC.</p>
+<p>To end a search, press <strong>Escape</strong>. From version 0.2.9 on, the <strong>X</strong> in the search box does the same.</p>
+<p>From version 0.2.9 on, you can also <strong>find words in the message you're reading</strong>: click in the message and press <strong>Ctrl+F</strong>. Every match is marked. <strong>Enter</strong> goes to the next, <strong>Shift+Enter</strong> to the one before, and <strong>Escape</strong> closes it. In the list, Ctrl+F still goes to the search box.</p>
+<figure class="after">
+<img class="shot own" src="/assets/find.webp" width="418" height="489" alt="An open message called Photos from the lake. Above it a box with the word the, 1 of 2, and buttons for the match before, the next one and Close. Both matches are marked in the text." loading="lazy" decoding="async">
+<figcaption>Two matches in a message. Sample mail.</figcaption>
+</figure>
 </section>
 
 <section class="card" id="calendar">
 <h2>Your calendar</h2>
 <p>Sol-Glo shows the calendars of your Google, Google Workspace, Outlook.com and Microsoft 365 accounts. Switch between mail and calendar with the <strong>Mail</strong> and <strong>Calendar</strong> buttons at the top of the sidebar, or press <strong>Ctrl+Shift+1</strong> and <strong>Ctrl+Shift+2</strong>. <strong>Page Up</strong> and <strong>Page Down</strong> go to the week, day or month before or after.</p>
-<p>The calendar needs your provider's permission. If you added your account before, Sol-Glo offers to <strong>sign in once more</strong>; on the sign-in page, allow the calendar.</p>
-<p>To make an event, choose <strong>New event</strong> or drag across the hours. Add people under Required or Optional, then choose <strong>Send</strong>. Nothing goes to anyone until you do. If a new event repeats, save it first, then add the people and choose Send. With Google, or a Microsoft work or school account, you also see when they're free, if they share that with you; a personal Outlook.com account can't look it up.</p>
+<p>The calendar needs your provider's permission. If you added your account before, Sol-Glo offers to <strong>sign in once more</strong>; on the sign-in page, allow the calendar. From version 0.2.9 on, an account whose calendar isn't connected has a line under <strong>Calendars</strong> in the sidebar; choose <strong>Connect</strong> there.</p>
+<p>To make an event, choose <strong>New event</strong> or drag across the hours. Add people under Required or Optional, then choose <strong>Send</strong>. Nothing goes to anyone until you do. If a new event repeats, save it first, then add the people and choose Send. With Google, or a Microsoft work or school account, you also see when they're free, if they share that with you; a personal Outlook.com account can't look it up. From version 0.2.9 on, a meeting you sent shows who has accepted, declined or not answered yet.</p>
+<figure class="after">
+<img class="shot own" src="/assets/answers.webp" width="759" height="316" alt="A meeting called Team planning that was sent to four people. A mark at each name: Dana Ortiz accepted, Pat Kim declined, Lee Park has not answered, Sam Lee, optional, answered maybe. Below: 1 accepted, 1 maybe, 1 declined, 1 has not answered." loading="lazy" decoding="async">
+<figcaption>Who has answered. Sample calendar.</figcaption>
+</figure>
+<p>To repeat an event, click <strong>Doesn't repeat</strong> beside its times and choose how often. From version 0.2.9 on, <strong>Custom…</strong> at the end of that list sets any repeat: every so many days, weeks, months or years, on the days you choose, and when it ends. If a series has days you changed or deleted, change its date or how it repeats, one at a time.</p>
+<figure class="after">
+<img class="shot own" src="/assets/repeat.webp" width="759" height="680" alt="An event called Physical therapy, with a repeat of its own: every 2 weeks, on Tuesday and Thursday, until Friday, June 18, 2027. The words below say the same and name the next four dates." loading="lazy" decoding="async">
+<figcaption>A repeat of your own. Sample calendar.</figcaption>
+</figure>
 <p>For an event that ends on another day, press <strong>+ End date</strong> beside the times. To take the date away, choose <strong>The same day</strong> at the top of the list of end times. A new event's calendar is at the top of its window: click its name to choose another. <strong>Private</strong> shows others only that you are busy, not what the event is about.</p>
 <figure class="after">
 <img class="shot own" src="/assets/end-date.webp" width="780" height="500" alt="A new event called Weekend at the cabin, on the calendar Outlook.com, Personal: Friday, December 18, 5:00 PM to Monday, December 21, 11:00 AM. Private is on: others see only that you are busy. At the foot: 2 days and 18 hours, only on your calendar." loading="lazy" decoding="async">
