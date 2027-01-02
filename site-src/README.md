@@ -10,7 +10,7 @@ served from `docs/fonts/` under the SIL Open Font License; see the OFL files bes
   `scripts`, `connect`, `robots`, and for Home `first`, `styles`, `media`, `wide`), a blank line, then the page's HTML. `build.py`'s docstring explains each header.
   The shared header, aurora and footer are in `site-src/layout.html`; the look is `docs/assets/site.css`.
 - Files in `site-src/static/` are copied into `docs/` as they are: `assets/site.js`, the front's
-  `assets/front-first.js` and `assets/front.js`, and the Yahoo sign-in page's
+  `assets/front-first.js` and `assets/front.js`, `assets/stages.js` for the part below it, and the Yahoo sign-in page's
   script, `oauth/yahoo-forward.js` (tests: `node --test site-src/tests/oauth_yahoo.test.mjs`).
 - Then run `python site-src/build.py`, which writes `docs/`, `docs/sitemap.xml` and `docs/robots.txt`. Two locks keep
   every page free of anything from another site:
@@ -42,6 +42,15 @@ hour), `site-src/static/assets/front.js` (the show) and the files in `docs/asset
   or `all`).
 - Fraunces is cut down to Western European letters, with its axes held to what the page uses (roman 380 to 600, italic
   600 to 640, all optical sizes), by `fontTools.varLib.instancer` and `fontTools.subset`; its license is beside it.
+
+## Home, below the front
+
+Eight stages, `<section class="band">` in `site-src/pages/1-home.html`: a title, a sentence or two, and pictures that take turns
+or a small show in CSS. The look is `docs/assets/stages.css`, the turns are `site-src/static/assets/stages.js`. What a stage no
+longer explains stands in Help: a line that leaves Home goes there first.
+
+- **Stillness.** Nothing moves out of sight, in a hidden tab, after a press on Pause, or when less motion is wished.
+- **A picture is asked for** only when its stage is near, or its turn comes.
 
 ## The version line and What's new
 
