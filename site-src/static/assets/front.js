@@ -297,6 +297,19 @@ function glassDrops(dt) {
   }
   air.globalAlpha = 1;
 }
+/* lightning: a bolt in the sky beside the app, and its light on all */
+function strike(at) {
+  if (calm) return;
+  const P = [[at * W, -10]]; let x = at * W, y = 0;
+  while (y < H * .42) { x += R(-.022, .026) * W; y += R(.03, .06) * H; P.push([x, y]); }
+  const k = P[Math.floor(P.length / 2)], B = [k, [k[0] + W * .03, k[1] + H * .05], [k[0] + W * .035, k[1] + H * .11]];
+  flash = 1;
+  add({ life: .55, draw(p) {
+    const a = p < .25 || (p > .4 && p < .55) ? 1 : Math.max(0, .8 - p);
+    for (const [l, w, c] of [[P, 9, "#9fc4ff"], [P, 2.6, "#fff"], [B, 1.4, "#fff"]]) { air.globalAlpha = a * (w > 5 ? .25 : 1); air.strokeStyle = c; air.lineWidth = w * H / 900; air.lineJoin = "round"; air.beginPath(); l.forEach(([u, v], i) => i ? air.lineTo(u, v) : air.moveTo(u, v)); air.stroke(); }
+    fx.globalAlpha = 1;
+  } });
+}
 /* a staff of light that waves through the open air, with notes on it */
 let tune = 0, tuneOn = false, notes = [];
 function staff(dt, t) {
@@ -390,6 +403,10 @@ function temp(k) { const [a, b, c] = TEMP[k]; $("temp").innerHTML = `<span class
 
 /* ---- the forecast: two cards cut from a picture of the app, three drawn after it, so that they can follow the hour one points at ---- */
 const CARDS = { chip: [0, 0, 414, 62], a: [0, 76, 594, 350], b: [610, 76, 594, 350], c: [0, 442, 594, 338], d: [610, 442, 594, 338] };
+/* the radar of two hours, cut from a film of the app: 24 pictures, four in a row */
+const REEL = 24, reel = (i) => { const e = $("rad"); if (e) e.style.backgroundPosition = `${i % 4 * 100 / 3}% ${Math.floor(i / 4) * 20}%`; };
+function play(ms) { later(0, () => glide(0, 1, ms, (p) => reel(Math.min(REEL - 1, Math.floor(p * REEL))))); }
+const face = (k) => $("c-a").classList.toggle("turned", k === "wind");
 const DAY = [[0, 28], [3, 27], [6, 27], [9, 33], [12, 41], [15, 43], [16.8, 43], [19, 38], [21, 32], [24, 29]];
 const GUST = [8, 8, 7, 7, 6, 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 16, 17, 19, 21, 23, 25, 26, 24, 18], CH = [0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 10, 20, 35, 50, 70, 85, 90, 85, 80, 75, 70, 75, 80, 85, 85];
 const lerpA = (a, h) => { const i = Math.min(a.length - 2, Math.floor(h)); return a[i] + (a[i + 1] - a[i]) * (h - i); };
@@ -405,7 +422,12 @@ const LIVE = {
 ${seg(18, 146, 150, "Rain or snow", "85%", "w1")}${seg(212, 146, 150, "Gusts", "14 mph", "w2", "#ffb45e")}${seg(406, 146, 150, "Humidity", "92%", "w3")}
 <path d="M20 262h36M26 262a12 12 0 0 1 24 0zM38 240v-9m-4 4 4-4 4 4" ${SUNUP}/><text x="70" y="246">Sunrise</text><text x="70" y="267" class="f" font-size="17">7:53 AM</text><path d="M212 262h36M218 262a12 12 0 0 1 24 0zM230 231v9m-4-4 4 4 4-4" ${SUNUP}/><text x="262" y="246">Sunset</text><text x="262" y="267" class="f" font-size="17">5:15 PM</text>
 <circle cx="424" cy="252" r="13" fill="#f4e6c4"/><text x="450" y="246">Moon</text><text x="450" y="267" class="f" font-size="17">Waning gibbous</text><text x="18" y="318" id="f-wn">Maple Hollow, now</text>
-<defs><linearGradient id="f-rg"><stop stop-color="#7fb6ff"/><stop offset=".6" stop-color="#e8c79a"/><stop offset="1" stop-color="#ffb45e"/></linearGradient></defs></svg>`,
+<defs><linearGradient id="f-rg"><stop stop-color="#7fb6ff"/><stop offset=".6" stop-color="#e8c79a"/><stop offset="1" stop-color="#ffb45e"/></linearGradient></defs><g font-size="14"><rect x="424" y="296" width="152" height="30" rx="10" fill="#ffffff12" stroke="#ffffff2e"/><rect x="427" y="299" width="50" height="24" rx="8" fill="#ffffff26"/><text x="452" y="316" text-anchor="middle">Now</text><text x="526" y="316" text-anchor="middle">Conditions</text></g></svg><svg class="lv wind" viewBox="0 0 594 350" aria-hidden="true"><text x="18" y="32" class="hd">Conditions</text><g transform="translate(124 186)"><circle r="92" fill="#0003" stroke="#dbe6f8" stroke-width="2"/>
+${Array.from({ length: 36 }, (_, i) => `<path d="M0-90V${i % 9 ? -82 : -76}" stroke="#dbe6f8" stroke-width="${i % 9 ? 1.2 : 2.6}" transform="rotate(${i * 10})"/>`).join("")}
+<g class="f" font-size="16" text-anchor="middle"><text y="-56">N</text><text y="68">S</text><text x="62" y="6">E</text><text x="-62" y="6">W</text></g><g id="f-nd"><path d="M0-88 10-60 0-67-10-60z" fill="#ffd84d"/><path d="M0 88V66" stroke="#ffd84d" stroke-width="4" stroke-linecap="round"/></g><text y="4" text-anchor="middle" class="f" font-size="36" id="f-ws">14</text><text y="24" text-anchor="middle" font-size="13" id="f-wf">mph from WSW</text></g>
+<rect x="246" y="52" width="330" height="106" rx="12" fill="none" stroke="#ffffff26"/><text x="262" y="78">Wind at that hour</text><text x="262" y="104" class="f" font-size="20" id="f-wg">gusts 16 mph</text><rect x="262" y="120" width="298" height="9" rx="4.5" fill="url(#f-gg)"/><circle id="f-wk" cy="124.5" r="8" fill="#ff8a5c" stroke="#fff" stroke-width="3"/>
+<rect x="246" y="174" width="158" height="112" rx="12" fill="none" stroke="#ffffff26"/><text x="262" y="200">Dew point</text><text x="262" y="228" class="f" font-size="22" id="f-wp">41°</text><rect x="418" y="174" width="158" height="112" rx="12" fill="none" stroke="#ffffff26"/><text x="434" y="200">Pressure</text><text x="434" y="228" class="f" font-size="22">30.16</text><path d="M434 246q60 2 124 18" fill="none" stroke="#ffc46b" stroke-width="3" stroke-linecap="round"/>
+<defs><linearGradient id="f-gg"><stop stop-color="#5fd98a"/><stop offset=".45" stop-color="#f0d05e"/><stop offset="1" stop-color="#ff6a5c"/></linearGradient></defs><g font-size="14"><rect x="424" y="296" width="152" height="30" rx="10" fill="#ffffff12" stroke="#ffffff2e"/><rect x="479" y="299" width="94" height="24" rx="8" fill="#ffffff26"/><text x="452" y="316" text-anchor="middle">Now</text><text x="526" y="316" text-anchor="middle">Conditions</text></g></svg>`,
   b: () => {
     let d = "";
     for (let i = 0; i <= 96; i++) d += (i ? "L" : "M") + hx(i / 4).toFixed(1) + " " + ty(deg(i / 4)).toFixed(1);
@@ -420,12 +442,7 @@ ${GUST.slice(0, 24).map((g, i) => `<rect class="gu" x="${hx(i) + 5}" y="${316 - 
 <g id="f-mk"><path d="M0 70V316" stroke="#66b2ff" stroke-width="2.5"/><circle id="f-mkd" r="8" fill="#66b2ff" stroke="#fff" stroke-width="3"/><g id="f-mkl"><rect x="-39" y="-46" width="78" height="27" rx="13.5" fill="#fff6dc"/><text id="f-mkt" class="dark" y="-27" text-anchor="middle" font-weight="600">Now</text></g></g></g>
 <defs><linearGradient id="f-sk"><stop stop-color="#101f55"/><stop offset=".3" stop-color="#1c2b66"/><stop offset=".36" stop-color="#c06a4a"/><stop offset=".46" stop-color="#e9c67a"/><stop offset=".64" stop-color="#ffdf8c"/><stop offset=".73" stop-color="#ff9a5c"/><stop offset=".8" stop-color="#22306f"/><stop offset="1" stop-color="#101f55"/></linearGradient><linearGradient id="f-ar" x2="0" y2="1"><stop stop-color="#ffc98a" stop-opacity=".34"/><stop offset="1" stop-color="#ffc98a" stop-opacity="0"/></linearGradient></defs></svg>`;
   },
-  c: () => `<svg class="lv" viewBox="0 0 594 338" aria-hidden="true"><text x="18" y="32" class="hd">Conditions</text><g transform="translate(124 186)"><circle r="92" fill="#0003" stroke="#dbe6f8" stroke-width="2"/>
-${Array.from({ length: 36 }, (_, i) => `<path d="M0-90V${i % 9 ? -82 : -76}" stroke="#dbe6f8" stroke-width="${i % 9 ? 1.2 : 2.6}" transform="rotate(${i * 10})"/>`).join("")}
-<g class="f" font-size="16" text-anchor="middle"><text y="-56">N</text><text y="68">S</text><text x="62" y="6">E</text><text x="-62" y="6">W</text></g><g id="f-nd"><path d="M0-88 10-60 0-67-10-60z" fill="#ffd84d"/><path d="M0 88V66" stroke="#ffd84d" stroke-width="4" stroke-linecap="round"/></g><text y="4" text-anchor="middle" class="f" font-size="36" id="f-ws">14</text><text y="24" text-anchor="middle" font-size="13" id="f-wf">mph from WSW</text></g>
-<rect x="246" y="52" width="330" height="106" rx="12" fill="none" stroke="#ffffff26"/><text x="262" y="78">Wind at that hour</text><text x="262" y="104" class="f" font-size="20" id="f-wg">gusts 16 mph</text><rect x="262" y="120" width="298" height="9" rx="4.5" fill="url(#f-gg)"/><circle id="f-wk" cy="124.5" r="8" fill="#ff8a5c" stroke="#fff" stroke-width="3"/>
-<rect x="246" y="174" width="158" height="112" rx="12" fill="none" stroke="#ffffff26"/><text x="262" y="200">Dew point</text><text x="262" y="228" class="f" font-size="22" id="f-wp">41°</text><rect x="418" y="174" width="158" height="112" rx="12" fill="none" stroke="#ffffff26"/><text x="434" y="200">Pressure</text><text x="434" y="228" class="f" font-size="22">30.16</text><path d="M434 246q60 2 124 18" fill="none" stroke="#ffc46b" stroke-width="3" stroke-linecap="round"/>
-<defs><linearGradient id="f-gg"><stop stop-color="#5fd98a"/><stop offset=".45" stop-color="#f0d05e"/><stop offset="1" stop-color="#ff6a5c"/></linearGradient></defs></svg>`
+  c: () => `<i id="f-rad"></i>`
 };
 for (const [k, [x, y, w, h]] of Object.entries(CARDS)) {
   const e = document.createElement("div");
@@ -468,7 +485,7 @@ dayc.onkeydown = (e) => {
 let cardsOn = false;
 function cards(show) {
   if (show === cardsOn) return;
-  cardsOn = show; dayc.tabIndex = show ? 0 : -1; dayc.setAttribute("aria-hidden", !show);
+  cardsOn = show; if (show) $("cards").classList.add("shown"); dayc.tabIndex = show ? 0 : -1; dayc.setAttribute("aria-hidden", !show);
   [...$("cards").children].forEach((e, i) => {
     for (const a of e.getAnimations()) a.cancel();
     dayc.style.pointerEvents = show ? "" : "none";
@@ -598,6 +615,7 @@ function hushWords(k) {
 let trail = "butterflies";
 function shed(x, y) {
   if (trail === "confetti") { paper(x, y); paper(x, y); }
+  else if (trail === "leaves") leaf(x + R(-20, 20), y + R(-10, 10));
   else if (trail === "snow") flakeFly(x + R(-20, 20), y + R(-12, 12));
   else if (Math.random() < .42) butterfly(x, y, { dx: R(-200, 200), up: H * R(.05, .26) });
 }
@@ -620,6 +638,51 @@ function fly(i, kind) {
     for (let j = 0; j < (kind === "butterflies" ? 26 : kind === "snow" ? 46 : 40); j++) shed(x + R(-w * .5, w * .5), y + R(-h * .4, h * .4));
     r.classList.remove("off", "new"); app.classList.add("open"); open(m);
   });
+}
+/* ---- what else a message does: it burns, it finds its folder, it turns into a moon ---- */
+const name = (t) => { const q = said?.querySelector(".spot"); if (!q) return; q.textContent = t; q.animate([{ opacity: 0, transform: "translateX(1em)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 600, easing: "ease-out" }); };
+function spark(x, y, o = {}) {
+  const c = o.c || ["#fff3c4", "#ffd27a", "#ff9a3c", "#ff6a3c"][Math.floor(R(0, 4))], vx = o.vx ?? R(-40, 40), vy = o.vy ?? R(-170, -50), s = (o.s || R(1.4, 3.6)) * H / 800;
+  add({ life: o.life || R(.5, 1.3), draw(p, t) { fx.globalAlpha = (1 - p) * .95; fx.fillStyle = c; fx.beginPath(); fx.arc(x + vx * t + Math.sin(t * 9 + x) * 3, y + vy * t, s * (1 - p * .6), 0, 7); fx.fill(); } });
+}
+function leaf(x, y) {
+  const c = ["#e8a33a", "#d8642f", "#b8412c", "#c9b04a"][Math.floor(R(0, 4))], s = R(6, 11) * H / 800, ph = R(0, 6), vx = R(-60, 90);
+  add({ life: R(2, 3.4), draw(p, t) {
+    fx.save(); fx.globalAlpha = Math.min(1, p * 8) * Math.min(1, (1 - p) * 3); fx.translate(x + vx * t + Math.sin(t * 2.4 + ph) * 26, y + 16 * t + 30 * t * t); fx.rotate(Math.sin(t * 2.4 + ph) * 1.2 + ph); fx.scale(1, .45 + .55 * Math.abs(Math.cos(t * 2 + ph)));
+    fx.fillStyle = c; fx.beginPath(); fx.moveTo(-s, 0); fx.quadraticCurveTo(0, -s * .9, s, 0); fx.quadraticCurveTo(0, s * .9, -s, 0); fx.fill(); fx.strokeStyle = "#0004"; fx.lineWidth = 1; fx.beginPath(); fx.moveTo(-s * 1.3, 0); fx.lineTo(s * .8, 0); fx.stroke(); fx.restore();
+  } });
+}
+/* the rows below come up */
+function gone(r) { const h = r.offsetHeight; r.animate([{ height: h + "px", opacity: 0 }, { height: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0, opacity: 0 }], { duration: 380, easing: "cubic-bezier(.3,0,.2,1)", fill: "both" }).onfinish = () => r.remove(); }
+function burn(i) {
+  const r = rows.children[i]; if (!r) return;
+  const a = box(r);
+  r.classList.add("burns");
+  glide(0, 1, 1500, (p) => {
+    const e = 112 - p * 124, x = a.x + a.w * e / 100;      // the sun is on the right: there it catches
+    r.style.maskImage = r.style.webkitMaskImage = `linear-gradient(97deg,#000 ${e - 5}%,#0000 ${e}%)`;
+    r.style.setProperty("--burn", e + "%");
+    if (x > a.x && x < a.x + a.w) for (let j = 0; j < 4; j++) spark(x + R(-7, 5), a.y + R(0, a.h), { vx: R(-14, 34) });
+    if (p >= 1) { r.style.opacity = 0; gone(r); }
+  });
+}
+/* To its folder on an arc, with a trail of light; moon: it draws itself together first, and that flies. */
+function send(i, to, moon) {
+  const r = rows.children[i], n = app.querySelectorAll(".nav")[to]; if (!r || !n) return;
+  const m = mailOf.get(r), a = box(r), z = box(n), e = document.createElement("div"), b = { x: z.x + z.w * .16, y: z.y + z.h / 2 }, s = { x: a.x + a.w / 2, y: a.y + a.h / 2 };
+  e.setAttribute("aria-hidden", "true"); e.className = moon ? "flyer moon" : "flyer"; if (!moon) e.innerHTML = `${tile(m.k)}<div><b>${m.f}</b><span>${m.s}</span></div>`;
+  $("talk").append(e); const w = e.offsetWidth, h = e.offsetHeight;
+  if (moon) r.animate([{ transform: "none", opacity: 1, borderRadius: "1em" }, { transform: "scale(.12,.5)", opacity: 0, borderRadius: "9em" }], { duration: 420, easing: "ease-in", fill: "both" });
+  else r.classList.add("off");
+  e.style.opacity = moon ? 0 : 1;
+  after(moon ? 260 : 0, () => glide(0, 1, moon ? 1700 : 1250, (p) => {
+    const q = 1 - p, top = Math.min(s.y, b.y) - H * (moon ? .3 : .16), x = q * q * s.x + 2 * q * p * (s.x + b.x) / 2 + p * p * b.x, y = q * q * s.y + 2 * q * p * top + p * p * b.y;
+    e.style.opacity = Math.min(1, p * 8) * Math.min(1, q * 6 + .2); e.style.transform = `translate(${x - w / 2}px,${y - h / 2}px) scale(${moon ? 1.1 - .6 * p : 1 - .86 * p}) rotate(${moon ? -40 * q : 0}deg)`;
+    for (let j = 0; j < 3; j++) spark(x + R(-4, 4), y + R(-4, 4), { c: moon ? "#ffeec2" : ["#ffffff", "#bfe0ff", "#ffe3a1"][j], vx: R(-14, 14), vy: R(-14, 26), life: R(.4, 1), s: moon ? R(.8, 2) : 0 });
+    if (p < 1) return;
+    e.remove(); gone(r);
+    n.animate([{ transform: "none", boxShadow: "0 0 0 0 #ffe3a100" }, { transform: "scale(1.07)", boxShadow: "0 0 1.8em #ffe3a1cc", offset: .35 }, { transform: "none", boxShadow: "0 0 0 0 #ffe3a100" }], { duration: 620, easing: "ease-out" });
+  }));
 }
 function arrive(m) {
   const e = row(m, true); rows.prepend(e);
@@ -708,7 +771,7 @@ const real = () => REAL + (aw * (small ? 16 / 9 : 1.16) * Math.min(2, devicePixe
 function fetchFor(k) {
   if (k === "hours") needHours();
   if (k === "places") ["coast", "farm", "village"].forEach((s) => dress($(s)));
-  if (k === "weather") { dress($("wet")); dress($("snow")); for (const c of ["chip", "d"]) new Image().src = `${A}c-rain-${c}.webp`; }
+  if (k === "weather") { dress($("wet")); dress($("snow")); for (const c of ["chip", "d"]) new Image().src = `${A}c-rain-${c}.webp`; new Image().src = `${A}c-radar${innerWidth <= 700 ? "-m" : ""}.webp`; }
   if (k === "all") new Image().src = real();
 }
 
@@ -718,9 +781,9 @@ const N = [
   { k: "open", n: "Meet Sol-Glo", kick: hello, t: "*Sol-Glo*", p: "Your mail, on glass, in your colors, in front of the weather outside your window.", ms: 10500 },
   { k: "hours", n: "Your hours", kick: "It lives by your clock", t: "It wakes up | *with you*", p: "Dawn, noon, sunset, stars: the view behind your mail keeps your hours. Go on, drag the sun.", ms: 12500 },
   { k: "places", n: "Four places", kick: "Four places, four seasons", t: "Look out of *another window*", p: "Your mail stays where it is. The world behind it is yours to pick.", ms: 11500 },
-  { k: "weather", n: "Your weather", kick: "Your own sky", t: "When it rains outside, | *it rains in here*", z: .8, p: "Click the temperature. Your mail steps aside, and the weather of your own street comes in.", ms: 14500 },
-  { k: "hour", n: "Any hour", kick: "Point at the day", t: "And later? | *Just ask.*", ink: ["#fff8e2", "#ffd98a", "#ff9d4d"], p: "Move along the day, and the whole forecast goes with you: temperature, rain, gusts, wind. Take the line and try it.", ms: 14500 },
-  { k: "flight", n: "Mail that flies", kick: "Open one", t: "Mail that | *takes flight*", ink: ["#fff1f7", "#ffb8d6", "#c884ff"], p: "With butterflies, confetti or snow, another each time. Or quietly, if you prefer.", ms: 14500 },
+  { k: "weather", n: "Your weather", kick: "A weather station, built in", t: "When it rains outside, | *it rains in here*", z: .8, p: "Click the temperature, and your mail steps aside: US radar that moves, ten days, sun and moon, and the weather of your own street falling behind it all.", ms: 18500 },
+  { k: "hour", n: "Any hour", kick: "Point at the day", t: "And later? | *Just ask.*", ink: ["#fff8e2", "#ffd98a", "#ff9d4d"], p: "Move along the day, and the forecast goes with you: temperature, rain, gusts, and a compass that swings with the wind. Take the line and try it.", ms: 14500 },
+  { k: "flight", n: "It comes alive", kick: "Everything you do", t: "Your mail | *comes alive*", ink: ["#fff1f7", "#ffb8d6", "#c884ff"], p: "A message has 49 ways to fly to you. Deleted mail burns, archived mail finds its folder. More is on the way. Or all quiet, if you prefer.", ms: 21500 },
   { k: "song", n: "A song for mail", kick: "Turn it on, if you like", t: "New mail | *sings the weather*", ink: ["#fff9e4", "#ffd583", "#ff8478"], wave: 1, p: `${satieForRain ? "Satie" : "Chopin"} for rain, Vivaldi for snow, Beethoven for a storm. Press one to listen.`, ms: 13000 },
   { k: "all", n: "All of it", kick: "Every account", t: "All your mail. | *One calm place.*", ink: ["#fffbea", "#ffe09a", "#86c6ff"], z: .92, p: "Gmail, Outlook.com, Yahoo, IMAP and POP, straight from them to you. No ads, no tracking, no server of ours.", ms: 16000 }
 ];
@@ -751,21 +814,26 @@ const ACT = {
   },
   weather() {
     stand("right"); say(N[3], "left"); scene("wet"); behindMail("rain"); temp("rain"); clear(.35); moment(NOWH);
-    const step = () => { app.classList.add("bare"); cards(true); if (!fallsBehindMail) { weather("rain"); wetGlass(); } };
+    const step = () => { app.classList.add("bare"); face("now"); reel(REEL - 1); cards(true); if (!fallsBehindMail) { weather("rain"); wetGlass(); } };
     if (calm) { step(); return; }
     after(2900, () => $("temp").classList.add("hot")); after(3900, step);
-    after(10200, () => { scene("snow", 1); weather("snow"); temp("snow"); glide(0, 1, 1500, (p) => moment(NOWH, { t: 43 - 16 * p, g: 16 - 6 * p, c: 85, w: p < .5 ? ["rain", "Rain"] : ["snow", "Snow"], dir: 250 + 70 * p })); });
+    play(4200); after(4900, () => play(6400));
+    after(8600, () => { front.classList.add("dark"); weather("storm"); moment(NOWH, { t: 41, g: 29, c: 95, w: ["storm", "Storm"], dir: 285 }); strike(.3); }); after(10300, () => strike(.12)); after(12000, () => strike(.42));
+    after(13600, () => { front.classList.remove("dark"); scene("snow", 1); weather("snow"); temp("snow"); glide(0, 1, 1500, (p) => moment(NOWH, { t: 43 - 16 * p, g: 16 - 6 * p, c: 85, w: p < .5 ? ["rain", "Rain"] : ["snow", "Snow"], dir: 250 + 70 * p })); });
   },
   hour() {
     const fresh = !cardsOn, d = fresh ? 1400 : 0, e = (stand("right"), app.classList.add("bare"), cards(true), say(N[4], "left")), q = document.createElement("div");
     q.className = "spot when"; q.setAttribute("aria-hidden", "true"); e.insertBefore(q, e.querySelector("p")); fit(e);
-    scene("wet", 1); weather("rain"); wetGlass(); temp("rain"); moment(NOWH);
-    later(2300 + d, () => glide(NOWH, 21.6, 3400, moment)); later(6300 + d, () => glide(21.6, 5.4, 3600, moment)); later(10300 + d, () => glide(5.4, NOWH, 2400, moment));
+    scene("wet", 1); weather("rain"); wetGlass(); temp("rain"); face(calm ? "wind" : "now"); moment(NOWH);
+    later(2300 + d, () => glide(NOWH, 21.6, 3400, moment)); later(5900 + d, () => face("wind")); later(6300 + d, () => glide(21.6, 5.4, 3600, moment)); later(10300 + d, () => glide(5.4, NOWH, 2400, moment));
   },
   flight() {
-    stand("left"); say(N[5], "right"); to(17.4); temp("sun"); clear(.3);
+    stand("left"); const e = say(N[5], "right"), q = document.createElement("div");
+    q.className = "spot"; q.setAttribute("aria-hidden", "true"); if (!calm) e.insertBefore(q, e.querySelector("p")); fit(e);
+    to(17.4); temp("sun"); clear(.3);
     if (calm) { app.classList.add("open"); open(MAIL[3]); return; }
-    after(2300, () => fly(3, "butterflies")); after(6400, () => { look(1); fly(1, "confetti"); }); after(10300, () => { look(3); fly(2, "snow"); });
+    after(2300, () => { name("Open it"); fly(3, "butterflies"); }); after(6500, () => { name("Delete it"); if (small) app.classList.remove("open"); burn(4); }); after(9000, () => { look(1); name("Archive it"); send(2, 5); });
+    after(11300, () => { look(3); name("Snooze it"); send(2, 4, true); }); after(14200, () => { look(4); name("Open another"); fly(1, "leaves"); });
   },
   song() {
     stand("right"); to(8.6); temp("sun");
@@ -826,7 +894,7 @@ function tell(i, hand, sunHeld) {
   if (hand) $("told").textContent = `${N[i].n}. ${plain(N[i].t)} ${N[i].p}`;
   const go = () => {
     if (me !== turn) return;
-    inkByHour = false; front.style.transition = ""; look(0); clear(0);
+    inkByHour = false; front.classList.remove("dark"); front.style.transition = ""; look(0); clear(0);
     if (was !== "hour") { cards(false); app.classList.remove("bare"); }
     if (was !== "weather" && was !== "hour") { weather(null); scene(null); }
     $("temp").classList.remove("hot"); $("real").classList.remove("on"); desk();
@@ -900,6 +968,11 @@ const near = new IntersectionObserver((e) => { for (const x of e) if (x.isInters
 for (const f of document.querySelectorAll("figure.late")) near.observe(f);
 
 /* ---- begin ---- */
+/* a word at the music button, with notes that rise from it, till the music has played once. It is a part of the button: a click on it is a click on that */
+const hint = document.createElement("span");
+hint.id = "f-hint"; hint.setAttribute("aria-hidden", "true"); hint.innerHTML = "<em>It's better with music</em>" + "♪♫♪♬".replace(/./gu, "<b>$&</b>");
+$("mu").append(hint);
+new MutationObserver((e, o) => { if ($("mu").getAttribute("aria-pressed") === "true") { front.classList.add("heard"); o.disconnect(); } }).observe($("mu"), { attributeFilter: ["aria-pressed"] });
 for (const e of [$("mu"), pp]) e.hidden = false;
 front.classList.toggle("calm", calm); knob();
 size(); desk(); temp("sun"); layout();

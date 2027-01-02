@@ -2,8 +2,8 @@ title: Sol-Glo: a free email app for Windows
 description: Sol-Glo is a free email app for Windows. Gmail, Google Workspace, Outlook.com, Yahoo and other IMAP or POP3 mail in one place. No ads, no tracking, no servers in between.
 path: /
 first: /assets/front-first.js
-styles: /assets/front.css
-scripts: /assets/site.js /assets/front.js
+styles: /assets/front.css /assets/stages.css
+scripts: /assets/site.js /assets/front.js /assets/stages.js
 media: self
 wide: yes
 
@@ -32,253 +32,99 @@ wide: yes
 <canvas id="f-fx" aria-hidden="true"></canvas>
 <i id="f-mark"></i>
 </section>
-<div id="more" class="wrap">
-<section class="card works" aria-label="Works with">
-<p class="eyebrow">Works with</p>
-<ul class="chips">
-<li>Gmail</li><li>Google Workspace</li><li>Outlook.com and Hotmail</li><li>Yahoo Mail</li><li>Any IMAP mail</li><li>POP3</li>
-</ul>
+<div id="more" class="moving">
+<section class="claim">
+<h2>They all do mail. <em>We do it differently.</em></h2>
 </section>
-<section class="card">
-<div class="text">
-<h2>When you step away, the scene stays</h2>
-<p>After five minutes without the mouse or a key your mail fades away, and the painted view behind it stays, with the weather of your place: rain, snow, fog, a storm with its lightning. Over it stand the time, three days of weather, how many new mails came, and when your next event begins.</p>
-<p>A click or a key brings your mail back, and does nothing else. The weather falls and moves on a PC with a graphics card; without one the scene stands still. If you like a change, let other weather come by turns. It is a picture over Sol-Glo's own windows, not over other programs, and it stays away during calls, films and presentations.</p>
-</div>
-<figure><img class="shot" src="/assets/saver-lake.webp" width="1200" height="675" alt="The screen saver on a clear day: a stone cabin and its dock by a lake, with a wooded island. In the corners: some clouds tomorrow, snow on Tuesday, with three days; New mail, 1 message since you left; 11:00 AM, 41 degrees, clear; and Next event in 25 minutes." loading="lazy" decoding="async"><figcaption>11:00 AM at Lakeside. Sample mail, weather and events.</figcaption></figure>
-<div class="themes">
-<figure><img class="shot" src="/assets/saver-fog.webp" width="720" height="405" alt="The same lake in the fog of the morning: the cabin and the island stand pale behind a white veil." loading="lazy" decoding="async"><figcaption>A foggy morning</figcaption></figure>
-<figure><img class="shot" src="/assets/saver-storm.webp" width="720" height="405" alt="Flower coast in a thunderstorm: lightning strikes over a gray sea, rain streaks down, and drops hang on the glass." loading="lazy" decoding="async"><figcaption>A storm at Flower coast</figcaption></figure>
-<figure><img class="shot" src="/assets/saver-farm.webp" width="720" height="405" alt="Prairie farm at night: the windows of the farmhouse are lit under a deep blue sky." loading="lazy" decoding="async"><figcaption>Prairie farm, 9:30 PM</figcaption></figure>
-<figure><img class="shot" src="/assets/saver-snow.webp" width="720" height="405" alt="Flower coast in the snow: flakes fall over the beach and the lighthouse. Here the screen saver also says who wrote, Harbor Bakery, and names the next three events." loading="lazy" decoding="async"><figcaption>Snow, with names shown: your choice</figcaption></figure>
-</div>
-<figure class="after"><img class="shot own" src="/assets/saver-settings.webp" width="968" height="776" alt="Settings, Screen saver: it is on, starts after 5 minutes and ends with a click or key, with a button Start now. The weather is As it is outside, not By turns. Time and weather outside, and the 3-day forecast, are on; of new mail it shows only how many, of coming events only the time." loading="lazy" decoding="async"><figcaption>Settings &gt; Screen saver</figcaption></figure>
+<section class="band" id="sky">
+<div class="tell"><h2>Your mail has <em>a view</em></h2>
+<p>It follows your day, your season and your weather.</p></div>
+<div class="view"><div class="stage zoom" role="group" aria-label="Pictures: Your mail has a view">
+<figure class="slide on"><img src="/assets/front/app-inbox-day-m.webp" srcset="/assets/front/app-inbox-day-m.webp 1280w, /assets/front/app-inbox-day.webp 2304w" sizes="(max-width: 860px) 100vw, 64vw" width="1280" height="720" alt="Sol-Glo by day: the mail on glass in front of a lake." loading="lazy" decoding="async"><figcaption>By day</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/front/app-inbox-evening-m.webp" data-srcset="/assets/front/app-inbox-evening-m.webp 1280w, /assets/front/app-inbox-evening.webp 2304w" sizes="(max-width: 860px) 100vw, 64vw" width="1280" height="720" alt="The same mail at sunset." loading="lazy" decoding="async"><figcaption>At sunset</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/scene-village.webp" width="1200" height="675" alt="The mail over a village on a winter night, its windows lit." loading="lazy" decoding="async"><figcaption>Night village</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/panes-clear.webp" width="720" height="405" alt="The panes as clear glass: the lake stands sharp behind the words." loading="lazy" decoding="async"><figcaption>Clear glass</figcaption></figure>
+</div></div>
 </section>
-<section class="card">
-<div class="text">
-<h2>A word of warning when a mail doesn't add up</h2>
-<p>Some mail only looks as if it came from somebody you know. When something about a message doesn't fit, a bar above it says so in plain words, and what to do. All of it is worked out on your PC; nothing about your mail is sent anywhere for it.</p>
-</div>
-<figure><img class="shot own" src="/assets/adds-up.webp" width="674" height="567" alt="An open message, Quick favor before Saturday, with a red bar above its text: Probably a fraud. This is almost Dana Alvarez's address, but one letter is different. Below it both addresses with the letter marked, and: Somebody is almost surely posing as them. Don't answer, and don't open links or attachments." loading="lazy" decoding="async"><figcaption>Sample mail: the names and addresses are made up.</figcaption></figure>
+<section class="band flip" id="station">
+<div class="tell"><h2>A weather station. <em>In your mail.</em></h2>
+<p>Moving US radar, any hour you point at, ten days.</p></div>
+<div class="view"><div class="stage wipe" role="group" aria-label="Pictures: A weather station. In your mail.">
+<figure class="slide on"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/forecast-map-still.webp"><img src="/assets/forecast-map.webp" width="1000" height="584" alt="The weather map: two hours of rain move across Ohio." loading="lazy" decoding="async"></picture><figcaption>US radar that moves</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/forecast-hour.webp" width="1440" height="900" alt="The forecast with 8 PM chosen: temperature, snow and gusts at that hour." loading="lazy" decoding="async"><figcaption>Point at an hour</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/forecast-week.webp" width="1440" height="900" alt="The map of the whole country with rain and snow for the week." loading="lazy" decoding="async"><figcaption>A week ahead</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/forecast-night.webp" width="1440" height="900" alt="The forecast over a village on a clear night." loading="lazy" decoding="async"><figcaption>On a clear night</figcaption></figure>
+</div></div>
 </section>
-<section class="card">
-<div class="text">
-<h2>When it rains outside, it rains in your forecast</h2>
-<p>Open the forecast, and the weather of your place falls behind it, day and night: rain with its rings on the water, snow, hail, fog, drops on the glass, and a storm with a dark cloud of its own. On a PC with a graphics card the trees sway with the wind.</p>
-<p>It rests when nobody looks, and with Calm in Settings &gt; Motion the view stands still. Until you set a place, Sol-Glo asks nobody about the weather.</p>
+<section class="band" id="alive">
+<div class="tell"><h2>Mail that <em>comes alive</em></h2>
+<p>49 ways to open a message. One fiery way to delete it.</p></div>
+<div class="acts" role="img" aria-label="Four little shows: a message opens with butterflies, one burns away, one flies to its folder, and one turns into a moon.">
+<div class="act opens"><i class="mc"></i><i class="fly f1"></i><i class="fly f2"></i><i class="fly f3"></i><i class="fly f4"></i><b>Open</b></div>
+<div class="act burns"><i class="mc"></i><i class="sp s1"></i><i class="sp s2"></i><i class="sp s3"></i><i class="sp s4"></i><i class="sp s5"></i><i class="sp s6"></i><b>Delete</b></div>
+<div class="act files"><i class="mc"></i><i class="fo"></i><i class="ring"></i><b>Archive</b></div>
+<div class="act naps"><i class="mc"></i><i class="mo"></i><i class="st a1"></i><i class="st a2"></i><i class="st a3"></i><b>Snooze</b></div>
 </div>
-<figure class="late"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/falls-rain-still.webp"><img class="shot" src="/assets/falls-rain.webp" width="960" height="600" alt="The forecast over Lakeside in the rain: slanting streaks fall in front of the lake and the trees, rings open on the water, and drops hang on the glass. On the cards: 43 degrees, rain until about 1 PM." loading="lazy" decoding="async"></picture><figcaption>Rain at Lakeside. Sample weather.</figcaption></figure>
-<figure class="after late"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/falls-snow-still.webp"><img class="shot" src="/assets/falls-snow.webp" width="960" height="600" alt="The forecast over Lakeside in the snow: flakes drift down in front of the white shore and the bare trees. On the cards: 27 degrees, snow until about 1 PM." loading="lazy" decoding="async"></picture><figcaption>Snow at Lakeside. Sample weather.</figcaption></figure>
 </section>
-<section class="card">
-<div class="text">
-<h2>A view behind your mail</h2>
-<p>Your mail lies on panes of glass, and behind it is a painted view that goes with your day: the light of the morning, the evening sun, the night, and the weather where you are. Pick the view in Settings &gt; Appearance, or only the sky.</p>
-<p>How much of it shows through your list and the open message is up to you: the slider <strong>See-through panes</strong> goes from frosted glass to clear glass, and the words change with it, so that they stay easy to read.</p>
-</div>
-<div class="themes">
-<figure><img class="shot" src="/assets/panes-day.webp" width="720" height="405" alt="Sol-Glo's inbox over a lake on a clear day. Through the list and the open message you see the lake, soft and out of focus." loading="lazy" decoding="async"><figcaption>Lakeside at 60 %, as it begins</figcaption></figure>
-<figure><img class="shot" src="/assets/panes-clear.webp" width="720" height="405" alt="The same inbox at 100 %: the hills, the water and the grass at the shore are clear behind the words." loading="lazy" decoding="async"><figcaption>At 100 %, clear glass</figcaption></figure>
-</div>
-<figure class="after"><img class="shot" src="/assets/scene-village.webp" width="1200" height="675" alt="Sol-Glo's inbox over a village at night in winter: its lit windows glow, out of focus, through the list and the message, and snow lies along the foot." loading="lazy" decoding="async"><figcaption>Night village at 60 %, on a clear winter night</figcaption></figure>
-<figure class="after"><img class="shot own" src="/assets/scenes.webp" width="968" height="574" alt="Settings, Appearance. Under Scene are five cards: Lakeside, which is chosen, Prairie farm, Flower coast, Night village and Only the sky. Below them the slider See-through panes stands at 60%, between Frosted glass and Clear glass." loading="lazy" decoding="async"><figcaption>Settings &gt; Appearance</figcaption></figure>
-<p class="soft">Sample mail: the names and messages are made up.</p>
+<section class="band flip" id="saver">
+<div class="tell"><h2>Step away. <em>The scene stays.</em></h2>
+<p>Your own screen saver, with your weather in it.</p></div>
+<div class="view"><div class="stage fade" role="group" aria-label="Pictures: Step away. The scene stays.">
+<figure class="slide on"><img src="/assets/saver-lake.webp" width="1200" height="675" alt="The screen saver by day: a cabin at a lake, with the time, the weather and the next event." loading="lazy" decoding="async"><figcaption>A clear day</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/saver-fog.webp" width="720" height="405" alt="The same lake in the morning fog." loading="lazy" decoding="async"><figcaption>Fog</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/saver-storm.webp" width="720" height="405" alt="Lightning over the sea, drops on the glass." loading="lazy" decoding="async"><figcaption>A storm</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/saver-snow.webp" width="720" height="405" alt="Snow falls over the coast." loading="lazy" decoding="async"><figcaption>Snow</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/saver-farm.webp" width="720" height="405" alt="The farm at night, its windows lit." loading="lazy" decoding="async"><figcaption>9:30 PM</figcaption></figure>
+</div></div>
 </section>
-<section class="card feature">
-<div class="text">
-<h2>Every account, one inbox</h2>
-<p>Personal and work mail in one combined inbox, or each account on its own. A reply goes out from the address the mail was sent to, unless you pick another.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/accounts.webp" width="852" height="556" alt="The account switcher open over the combined inbox: All accounts, a Gmail account and a Google Workspace account, each with its red G icon." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
+<section class="band" id="warns">
+<div class="tell"><h2>Something off? <em>It says so.</em></h2>
+<p>A fake friend, one letter away, gets a red flag.</p></div>
+<div class="view"><div class="stage still on on-evening" role="group" aria-label="Pictures: Something off? It says so.">
+<figure class="slide small on"><img src="/assets/adds-up.webp" width="674" height="567" alt="A message with a red bar: Probably a fraud. Two addresses stand one over the other; one letter is different." loading="lazy" decoding="async"><figcaption>One letter is different</figcaption></figure>
+</div></div>
 </section>
-<section class="card feature flip">
-<div class="text">
-<h2>See which account each mail came from</h2>
-<p>In the combined inbox, each message shows its account's icon: G for Google, O for Outlook, Y for Yahoo, a cloud for iCloud, and the first letter of any other provider, so you can tell at a glance where each mail landed. View one account on its own and the messages show their senders' initials, as before.</p>
-<p>Make each one yours in Settings, Accounts: another letter, another color, your own picture, or a small badge, like a sun or a briefcase, to tell two accounts from the same provider apart.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/badges.webp" width="852" height="556" alt="The combined inbox with a G icon beside every message, each with a small badge: a sun for the personal account and a briefcase for the work account." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
+<section class="band flip" id="looks">
+<div class="tell"><h2>Five looks. <em>One click.</em></h2>
+<p>Pick the one that feels like you.</p></div>
+<div class="view"><div class="stage slip" role="group" aria-label="Pictures: Five looks. One click.">
+<figure class="slide on"><img src="/assets/theme-cobalt.webp" width="720" height="405" alt="The inbox in dark blue." loading="lazy" decoding="async"><figcaption>Cobalt Neon</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/theme-aurora.webp" width="720" height="405" alt="The inbox in dark teal." loading="lazy" decoding="async"><figcaption>Aurora</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/theme-evergreen.webp" width="720" height="405" alt="The inbox in dark green." loading="lazy" decoding="async"><figcaption>Evergreen</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/theme-amethyst.webp" width="720" height="405" alt="The inbox in dark purple." loading="lazy" decoding="async"><figcaption>Amethyst</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/theme-ember.webp" width="720" height="405" alt="The inbox in dark red." loading="lazy" decoding="async"><figcaption>Ember</figcaption></figure>
+</div></div>
 </section>
-<section class="card feature">
-<div class="text">
-<h2>Know where your mail stands</h2>
-<p>A bar along the bottom says whether your mail is up to date, and how much unread mail each account has. Click a count to open that inbox, or <strong>All accounts</strong> in front of them to come back to the combined inbox from wherever you are. Click the mail status to see every account and when it was last checked, with <strong>Sign in</strong> or <strong>Try again</strong> on the one that needs you.</p>
-<p>You choose what it shows in Settings &gt; Status bar: your next event, snoozed mail and more, or nothing at all.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/statusbar.webp" width="720" height="165" alt="The bar along the bottom: All up to date, All accounts with 5 unread, a count for each of two accounts, and a small panel above it listing each account and when it was last checked." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
+<section class="band" id="all">
+<div class="tell"><h2>Every account, <em>one inbox</em></h2>
+<p>Gmail, Outlook.com, Yahoo, IMAP and POP3, side by side.</p></div>
+<div class="view"><div class="stage fade on-day" role="group" aria-label="Pictures: Every account, one inbox">
+<figure class="slide small on"><img src="/assets/accounts.webp" width="852" height="556" alt="The list of accounts open over the inbox." loading="lazy" decoding="async"><figcaption>All your accounts</figcaption></figure>
+<figure hidden class="slide small"><img data-src="/assets/badges.webp" width="852" height="556" alt="Each message shows which account it came to." loading="lazy" decoding="async"><figcaption>Whose mail is it?</figcaption></figure>
+<figure hidden class="slide"><img data-src="/assets/outlook.webp" width="1200" height="675" alt="An Outlook.com inbox with Focused and Other, and categories in color." loading="lazy" decoding="async"><figcaption>Outlook, as you know it</figcaption></figure>
+</div></div>
 </section>
-<section class="card">
-<div class="text">
-<h2>The weather, if you want it</h2>
-<p>Set your town or ZIP in Settings &gt; Weather and the temperature shows in the bar at the bottom. Click it, and your mail fades away for the whole forecast: today from midnight to midnight, tomorrow, and ten days, with wind, sun and moon. The view behind your mail stays, in the light and the weather of your place. Escape brings your mail back. Until you set a place, Sol-Glo asks nobody about the weather.</p>
-<p>The forecast opens in motion, and then its sun, its rain and its wind go on moving. After two minutes without the mouse or a key they rest, and with Calm in Settings &gt; Motion they stand still.</p>
-<p>In the lower 48 states, a weather map moves beside it: the radar of the last two hours, the next 24 hours, and up to seven days, for your area, your region or the whole country.</p>
-<p>Point at an hour of today or tomorrow, and you see its temperature, its rain and its wind. When a new report comes while you look, the figures roll to the new ones.</p>
-<p>Weather alerts are for the United States. They come from the National Weather Service, which asks for an email address. Sol-Glo suggests your first account's, and you can change it or say no. An alert shows in the bar, and in the forecast you can read all of it. Dismiss it and it goes away; Undo brings it back.</p>
-</div>
-<figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="/assets/forecast-map-still.webp"><img class="shot own" src="/assets/forecast-map.webp" width="1000" height="584" alt="The weather map, made large. Over two hours, areas of rain in blue, green, yellow and red move across Indiana, Ohio and West Virginia, while the mark on the line below goes from two hours ago to now. Maple Hollow is marked in the middle." loading="lazy" decoding="async"></picture><figcaption>The radar of the last two hours, made large. Sample weather.</figcaption></figure>
-<figure class="after"><img class="shot" src="/assets/forecast-hour.webp" width="1440" height="900" alt="The forecast with an hour chosen. A column stands on the day's chart at 8 PM, and beside Today it says 8 PM, 34 degrees, snow 45%, gusts 23. At the lower left is the weather map with the current radar." loading="lazy" decoding="async"><figcaption>Point at an hour, and the forecast shows it. Sample weather.</figcaption></figure>
-<figure class="after"><img class="shot" src="/assets/forecast.webp" width="1440" height="900" alt="The full forecast, over the whole window: behind it a stone house by a lake on a clear day, with green trees and hills. 43 degrees, mostly sunny, snow from about 9 PM, with sunrise, sunset and moon; today's temperatures from midnight to midnight with a mark at the present hour and the wind below, and a switch from Today to Tomorrow; at the lower left the weather map with the current radar around Maple Hollow; and ten days, each with its chance of rain or snow." loading="lazy" decoding="async"><figcaption>Lakeside, on a clear day. Sample weather.</figcaption></figure>
-<figure class="after"><img class="shot" src="/assets/forecast-week.webp" width="1440" height="900" alt="The map made large over the forecast: 7-day, Country, Rain and snow. Rain lies over the Plains, southern Texas, the Gulf coast and the East, and the line below stands at Saturday the 26th, in the afternoon, and ends at Sunday the 27th." loading="lazy" decoding="async"><figcaption>Up to seven days of rain and snow, for the whole country. Sample weather.</figcaption></figure>
-<figure class="after"><img class="shot" src="/assets/forecast-night.webp" width="1440" height="900" alt="The same forecast on a clear night over a village by the water: snow on a wall and a stone pot in front, lights on the far shore. 28 degrees and clear; beside Today, tomorrow's snow, high and low; the weather map at the lower left." loading="lazy" decoding="async"><figcaption>Night village, on a clear night. Sample weather.</figcaption></figure>
-<div class="themes after">
-<figure><img class="shot" src="/assets/forecast-farm-day.webp" width="720" height="450" alt="The forecast over a farm in the snow, with a windmill and a red barn." loading="lazy" decoding="async"><figcaption>Prairie farm, on a day with snow</figcaption></figure>
-<figure><img class="shot" src="/assets/forecast-farm-dark.webp" width="720" height="450" alt="The forecast over the farm at night, in deep blue." loading="lazy" decoding="async"><figcaption>Prairie farm, at night</figcaption></figure>
-<figure><img class="shot" src="/assets/forecast-coast-day.webp" width="720" height="450" alt="The forecast over a coast in winter: blue berries with snow on them in front of the sea." loading="lazy" decoding="async"><figcaption>Flower coast, by day</figcaption></figure>
-<figure><img class="shot" src="/assets/forecast-coast-dark.webp" width="720" height="450" alt="The forecast over the same coast at night." loading="lazy" decoding="async"><figcaption>Flower coast, at night</figcaption></figure>
-<figure><img class="shot" src="/assets/forecast-village-day.webp" width="720" height="450" alt="The forecast over the village by day: snow on the wall in front, blue water behind." loading="lazy" decoding="async"><figcaption>Night village, by day</figcaption></figure>
-<figure><img class="shot" src="/assets/forecast-lake-dark.webp" width="720" height="450" alt="The forecast over the lake at night, with light in the windows of the house." loading="lazy" decoding="async"><figcaption>Lakeside, at night</figcaption></figure>
-</div>
-<p class="soft">Sample weather in every picture.</p>
+<section class="band flip" id="days">
+<div class="tell"><h2>Your calendar <em>lives here too</em></h2>
+<p>Drag to plan. Invite. Join with one click.</p></div>
+<div class="view"><div class="stage wipe on-night" role="group" aria-label="Pictures: Your calendar lives here too">
+<figure class="slide on"><img src="/assets/calendar.webp" width="1200" height="675" alt="A week in the calendar, with the light of the day behind it." loading="lazy" decoding="async"><figcaption>Your week</figcaption></figure>
+<figure hidden class="slide small"><img data-src="/assets/event.webp" width="780" height="700" alt="A new event with three people and the hours that suit them." loading="lazy" decoding="async"><figcaption>When are they free?</figcaption></figure>
+<figure hidden class="slide small"><img data-src="/assets/reminder.webp" width="436" height="210" alt="A reminder with Snooze, Dismiss and Join." loading="lazy" decoding="async"><figcaption>Join</figcaption></figure>
+</div></div>
 </section>
-<section class="card feature flip">
-<div class="text">
-<h2>Put a face to a name</h2>
-<p>Click a sender's initials in an open message and choose a picture for them. It shows only on mail that Gmail has checked is really from that address, so nobody can borrow a face. For now that's mail in your Google accounts. Your pictures stay on your PC.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/faces.webp" width="532" height="614" alt="The inbox of one account: two people's messages show their pictures, and the other senders show their initials." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
+<section class="runs" aria-label="And also">
+<ul><li>Songs for new mail</li><li>Chat with Support</li><li>Works offline</li><li>New mail in seconds</li><li>Fast search</li><li>Fits half a screen</li><li>Large text</li><li>Pictures for people</li><li>Snooze</li><li>Send later</li><li>Drag to a folder</li><li>Rules</li><li>Find in a message</li><li>Undo</li></ul><ul aria-hidden="true"><li>Songs for new mail</li><li>Chat with Support</li><li>Works offline</li><li>New mail in seconds</li><li>Fast search</li><li>Fits half a screen</li><li>Large text</li><li>Pictures for people</li><li>Snooze</li><li>Send later</li><li>Drag to a folder</li><li>Rules</li><li>Find in a message</li><li>Undo</li></ul>
 </section>
-<section class="card feature">
-<div class="text">
-<h2>Reply right where you read</h2>
-<p>Write your answer beside the message, with the formatting you need. Drafts save as you type, and a larger editor is one click away.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/reply.webp" width="706" height="604" alt="A reply being written, with From, To and Subject filled in, a formatting toolbar, and the original message quoted below." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
-</section>
-<section class="card feature flip">
-<div class="text">
-<h2>Your calendar, beside your mail</h2>
-<p>One click switches between mail and calendar. Google, Outlook.com and Microsoft 365 calendars sit side by side, by the day, the work week, the week or the month. Drag an event to move it, or drag across the hours to make one.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/calendar.webp" width="1200" height="675" alt="The calendar's week view: a list of calendars on the left and a week of colored events." loading="lazy" decoding="async">
-<figcaption>Sample calendar.</figcaption>
-</figure>
-</section>
-<section class="card feature">
-<div class="text">
-<h2>Invite people, and see when they're free</h2>
-<p>Events open in a pop-up over the calendar. Add people and each one shows free or busy, with a strip of everyone's day and suggested times that suit them all. Type the time the way you say it, like "2:30p". Make it all day, let it end on another day, or repeat it daily, on weekdays, weekly, monthly (even "on the last Friday"), yearly, or any way you like, such as every other week on Tuesday and Thursday. Once an invitation is sent, you see who has answered. Moved or changed the wrong event? Ctrl+Z puts it back, in any view.</p><p>Nothing goes to anyone until you click <strong>Send</strong>.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/event.webp" width="780" height="700" alt="A new event in a pop-up, on a work calendar: its date and times, + End date, Online meeting, two required people and one optional, a free and busy strip for each person, suggested free times, and a Send button." loading="lazy" decoding="async">
-<figcaption>Sample calendar.</figcaption>
-</figure>
-</section>
-<section class="card feature flip">
-<div class="text">
-<h2>Meet online in one click</h2>
-<p>Tick <strong>Online meeting</strong> on an event and Sol-Glo adds a Google Meet link, or a Teams link on a Microsoft work or school account. Every event with a link shows <strong>Join</strong>, in the event and on its reminder.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/online.webp" width="780" height="460" alt="An event called Supplier call open in its pop-up, with Online meeting ticked beside the place and a Join button." loading="lazy" decoding="async">
-<figcaption>Sample calendar.</figcaption>
-</figure>
-</section>
-<section class="card feature">
-<div class="text">
-<h2>Reminders that wait for you</h2>
-<p>A card comes up before each event, with Open, Snooze and Dismiss. While your PC is locked or a program fills the screen, it waits. Change time zone and your reminders follow.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/reminder.webp" width="436" height="210" alt="A reminder card for an online meeting, with its time and Snooze, Dismiss and Join buttons." loading="lazy" decoding="async">
-<figcaption>Sample calendar.</figcaption>
-</figure>
-</section>
-<section class="card feature flip">
-<div class="text">
-<h2>Outlook's tools, for Outlook mail</h2>
-<p>For Outlook.com and Microsoft 365: Focused and Other tabs, your Outlook categories in color, and flags with due dates, so "Overdue" shows right on the message.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/outlook.webp" width="1200" height="675" alt="An Outlook.com inbox with Focused and Other tabs, colored categories, and flags marked Due Today, Due Tue and Overdue." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
-</section>
-<section class="card feature">
-<div class="text">
-<h2>Find it fast</h2>
-<p>Narrow a search with filters under the search box: who sent it, when, attachments, unread, folder or account. Or type them, like <strong>from:</strong> or <strong>has:attachment</strong>, and they turn into filters as you go. The words you searched for are tinted in the results, and each message shows which folder it's in.</p><p>Click into the empty box and your last 10 searches are there to pick again.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/search.webp" width="522" height="395" alt="The empty search box open: four recent searches, and the filters you can type, like from:, has:attachment, after: and in:." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
-</section>
-<section class="card feature flip">
-<div class="text">
-<h2>Mail, your way</h2>
-<p>Drag mail onto a folder or label to move it; hold Ctrl to add the label and keep it where it is. Forward a message as an attachment, whole. Empty Spam in one go when you allow permanent delete.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/forward.webp" width="704" height="364" alt="The reading bar's More menu open, with Forward as attachment and Show original." loading="lazy" decoding="async">
-<figcaption>Sample mail.</figcaption>
-</figure>
-</section>
-<section class="card feature">
-<div class="text">
-<h2>Know when you're done</h2>
-<p>When your inbox is empty, the sun goes down over it and Sol-Glo says you're all caught up. A search that finds nothing, an empty folder and being offline each have a drawing of their own, with a line that says which it is.</p>
-</div>
-<figure>
-<img class="shot" src="/assets/caught-up.webp" width="530" height="664" alt="An empty inbox: a drawing of the sun setting behind the horizon, and the words You're all caught up." loading="lazy" decoding="async">
-<figcaption>An empty inbox.</figcaption>
-</figure>
-</section>
-<section class="card">
-<div class="text">
-<h2>A song for new mail, if you want one</h2>
-<p>It is off at first. In Settings &gt; Sound you turn it on: a song for each of seven weathers, or one of your own, and how loud and how long. It keeps quiet hours, and stays quiet while you are in a meeting.</p>
-<p>While a song plays, its name and a Stop button stand in the bar at the bottom.</p>
-</div>
-<figure><img class="shot own" src="/assets/sound.webp" width="968" height="812" alt="Settings, Sound: Play music when new mail comes is on, How loud stands at 40%, How long at Until I open the mail. Below, a song for each weather: clear, clouds, rain, thunderstorm, snow, wind and fog, each with a play button and Choose; the snow's is playing and has a stop button." loading="lazy" decoding="async"><figcaption>Settings &gt; Sound</figcaption></figure>
-</section>
-<section class="card">
-<div class="text">
-<h2>Five looks, and easy on your eyes</h2>
-<p>Cobalt Neon, Aurora, Evergreen, Amethyst or Ember: pick one in Settings &gt; Appearance and Sol-Glo changes at once. Text follows your Windows text size, or pick a size just for Sol-Glo, and the icons, the buttons and the message you write grow with it. Bright mail can go dark to match. The mail you send looks the same whichever you pick.</p>
-<p>Archived mail flies to its folder, and a message you click comes over to you. If you like it still, choose Calm in Settings &gt; Motion.</p>
-</div>
-<div class="themes">
-<figure><img class="shot" src="/assets/theme-cobalt.webp" width="720" height="405" alt="Sol-Glo's inbox in Cobalt Neon, dark blue." loading="lazy" decoding="async"><figcaption>Cobalt Neon</figcaption></figure>
-<figure><img class="shot" src="/assets/theme-aurora.webp" width="720" height="405" alt="Sol-Glo's inbox in Aurora, dark teal." loading="lazy" decoding="async"><figcaption>Aurora</figcaption></figure>
-<figure><img class="shot" src="/assets/theme-evergreen.webp" width="720" height="405" alt="Sol-Glo's inbox in Evergreen, dark green." loading="lazy" decoding="async"><figcaption>Evergreen</figcaption></figure>
-<figure><img class="shot" src="/assets/theme-amethyst.webp" width="720" height="405" alt="Sol-Glo's inbox in Amethyst, dark purple." loading="lazy" decoding="async"><figcaption>Amethyst</figcaption></figure>
-<figure><img class="shot" src="/assets/theme-ember.webp" width="720" height="405" alt="Sol-Glo's inbox in Ember, dark red." loading="lazy" decoding="async"><figcaption>Ember</figcaption></figure>
-</div>
-<p class="soft">Sample mail: the names and messages are made up.</p>
-</section>
-<div class="grid">
-<section class="card"><h3><span class="dot"></span>Private by design</h3><p>No ads, no tracking, and your mail never goes through a server of ours. Sol-Glo talks straight to your mail provider. <a href="/privacy/">How Sol-Glo handles your data</a>.</p></section>
-<section class="card"><h3><span class="dot amber"></span>Safe to open</h3><p>Pictures from senders stay hidden until you allow them, so tracking pixels can't report back.</p></section>
-<section class="card"><h3><span class="dot violet"></span>Reads offline</h3><p>A copy of your mail lives on your PC, so it opens and searches fast, with or without a connection.</p></section>
-<section class="card"><h3><span class="dot blue"></span>Free, and keeps itself current</h3><p>No price, no trial, no account with us. New versions install themselves when you restart.</p></section>
-</div>
-<section class="card cta">
-<h2>Try Sol-Glo today</h2>
-<p class="lead">Free for Windows 10 and 11. It installs just for you, with no administrator password.</p>
+<section class="claim last">
+<h2>No ads. No tracking. <em>No one in between.</em></h2>
+<p>Your mail goes straight from your provider to you. <a href="/privacy/">How we handle it</a></p>
 <div class="actions">
-<a class="btn big" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
-<a class="btn quiet" href="/help/">How to add your accounts</a>
+<a class="btn big" href="https://github.com/sol-glo/sol-glo-releases/releases/latest/download/SolGlo-win-Setup.exe">Get it free for Windows</a>
+<a class="btn quiet" href="/help/">How it all works</a>
 </div>
 </section>
-<section class="card">
-<h2>About the front of this page</h2>
-<p class="soft">The window in the show is a likeness of the app; the picture it ends on and two cards of its forecast are the app itself. The names, messages and weather are made up. Music: “<a href="https://peritune.com/blog/2019/01/27/soft_day/">Soft Day</a>” by PeriTune, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted, and shortened for the song button. The other pieces, all shortened, are recordings in the public domain: Satie, played by Robin Alciatore; Chopin, by Giorgi Latsabidze; Vivaldi, by The Modena Chamber Orchestra; Beethoven, by way of Musopen.</p>
-</section>
+<details class="about"><summary>Sample mail and weather. About the pictures and the music</summary>
+<p class="soft">The window in the show is a likeness of the app; the picture it ends on, its radar and two more parts of its forecast are the app itself. The names, messages and weather are made up. Music: “<a href="https://peritune.com/blog/2019/01/27/soft_day/">Soft Day</a>” by PeriTune, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, converted, and shortened for the song button. The other pieces, all shortened, are recordings in the public domain: Satie, played by Robin Alciatore; Chopin, by Giorgi Latsabidze; Vivaldi, by The Modena Chamber Orchestra; Beethoven, by way of Musopen.</p>
+</details>
 </div>
