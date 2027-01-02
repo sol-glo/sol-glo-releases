@@ -60,6 +60,7 @@ line they were built with.
 
 What's new (`/whats-new/`) is only the list written in `site-src/pages/9-whats-new.html`: it runs no script and
 makes no request, because the GitHub releases carry no notes. Add each new version's entry there when it ships.
+An entry says what is new and nothing else: no list of limits under it, and no address to write to. A test holds the page to both.
 
 ## Download link
 

@@ -2,7 +2,7 @@
 
     python -m unittest discover -s site-src/tests
 """
-import pathlib, re, subprocess, sys, unittest
+import html, pathlib, re, subprocess, sys, unittest
 
 SRC = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(SRC))
@@ -68,6 +68,29 @@ class Guard(unittest.TestCase):
         layout = (SRC / "layout.html").read_text(encoding="utf-8")
         self.assertIn(build.CSP_META, layout)
         self.assertEqual(build.check(layout, "layout.html", layout=True), [])
+
+class WhatsNew(unittest.TestCase):
+    """An entry on What's new says what is new: no "Good to know" under it, and no address to write to."""
+
+    @staticmethod
+    def wrong(page):
+        words = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]*>", "", page))).lower()
+        raw = html.unescape(page).lower()
+        return [w for w in ("good to know",) if w in words] + [w for w in ("mailto:", "@sol-glo") if w in raw or w in words]
+
+    def test_no_good_to_know_and_no_address(self):
+        subprocess.run([sys.executable, str(SRC / "build.py")], capture_output=True, check=True)
+        for page in (SRC / "pages" / "9-whats-new.html", SRC.parent / "docs" / "whats-new" / "index.html"):
+            text = page.read_text(encoding="utf-8")
+            with self.subTest(page.name):
+                self.assertGreater(text.count("<h2>Sol-Glo "), 20, "the entries are not on this page: nothing was looked at")
+                self.assertEqual(self.wrong(text), [])
+
+    def test_each_is_seen_when_it_comes_back(self):
+        for plant in ("<p>Good to know: x</p>", "<strong>Good</strong> to\n know", "GOOD&nbsp;TO KNOW", '<a href="mailto:support@sol-glo.app">tell us</a>',
+                      "support&#64;sol-glo.app", "support<wbr>@sol-glo.app"):
+            with self.subTest(plant):
+                self.assertTrue(self.wrong(plant), plant)
 
 class Front(unittest.TestCase):
     """The moving front of Home: only Home may play sound, and its own files keep to the site's rules."""
