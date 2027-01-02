@@ -73,6 +73,7 @@ path: /help/
 <figure class="after"><img class="shot" src="/assets/writing-large.webp" width="1228" height="392" alt="A message being written to Dana Alvarez. Its text is one and a half times as large as usual, and a small 150% stands at the right end of the From line." loading="lazy" decoding="async"><figcaption>A message written at 150 %. Sample mail.</figcaption></figure>
 <p>What has no room in a toolbar stands in the <strong>…</strong> at its end, with a number that says how many are in it.</p>
 <p>The window also fits on half of your screen. When it is narrow, the sidebar folds to its icons; the button at its top opens it. When it is narrower still, the list and the message take turns: press <strong>Back</strong> or <strong>Escape</strong> to see the list again.</p>
+<p>With the keyboard alone, the links in a message can't be reached with <strong>Tab</strong> yet.</p>
 </section>
 
 <section class="card" id="widelist">
@@ -127,7 +128,7 @@ path: /help/
 <p>If a good message lands in Spam, move it to your inbox. Sol-Glo then offers <strong>Always keep</strong> that sender <strong>out of Spam</strong>. The offer comes only when the message is proved to come from that address, and when you move one message, not several.</p>
 <p>To see the list, or to take a sender off it, open <strong>Settings</strong>, <strong>Privacy</strong>. A rule can keep mail out of Spam too. In its From, write the whole address or the part after the @.</p>
 <p>To empty Spam or Trash in one go, turn on <strong>Allow permanent delete</strong> in Settings, Privacy, open the folder and choose <strong>Empty Spam</strong> or <strong>Empty Trash</strong>. Sol-Glo counts the messages and asks first: what is erased doesn't come back. With All accounts chosen, it empties that folder of each of them. For a Google account, allow it at Google too, on the same page of Settings.</p>
-<p class="soft">This works for Gmail and Google Workspace accounts for now. A sender you block stays blocked. If Sol-Glo was closed for more than about a week, mail that went to Spam meanwhile stays there.</p>
+<p class="soft">This works for Gmail and Google Workspace accounts for now. A sender you block stays blocked. If Sol-Glo was closed for more than about a week, mail that went to Spam meanwhile stays there, and in a Google account old mail from a sender you block stays in the inbox.</p>
 </section>
 
 <section class="card" id="mailpictures">
@@ -161,7 +162,7 @@ path: /help/
 
 <section class="card" id="search">
 <h2>Search</h2>
-<p>Press <strong>Ctrl+K</strong>, <strong>Ctrl+E</strong> or <strong>F3</strong>, from version 0.2.8 on also <strong>/</strong>, or click the search box. You can narrow a search with the filters under the box, or type them. After a typed filter, press space or Enter; from version 0.1.18 on, it already counts as you type:</p>
+<p>Press <strong>Ctrl+K</strong>, <strong>Ctrl+E</strong> or <strong>F3</strong>, from version 0.2.8 on also <strong>/</strong>, or click the search box. While you read a message that has its own layout, <strong>/</strong> doesn't open the search; click the list first, or press <strong>Ctrl+K</strong>. You can narrow a search with the filters under the box, or type them. After a typed filter, press space or Enter; from version 0.1.18 on, it already counts as you type:</p>
 <ul>
 <li><code>from:dana</code> and <code>to:dana</code>, or a whole name in quotes: <code>from:"Dana Alvarez"</code></li>
 <li><code>has:attachment</code> and <code>is:unread</code></li>
@@ -169,6 +170,7 @@ path: /help/
 <li><code>in:</code> and the name of a folder or label, in quotes if it has a space: <code>in:"Home lab"</code></li>
 <li><code>after:2026-11-01</code> and <code>before:2026-12-01</code></li>
 </ul>
+<p>The words is:read, is:important and has:pdf aren't filters yet, and of two folders in one search the last one counts.</p>
 <p>In a Gmail or Google Workspace account, the last line of the results offers to search <strong>all of Gmail</strong>, for mail that isn't on your PC. In any other account, Outlook.com and Microsoft 365 among them, a search looks at the mail on your PC.</p>
 <p>Click into the empty search box, and your last 10 searches stand under it, to pick again. They stay on your PC.</p>
 <p>To end a search, press <strong>Escape</strong>. From version 0.2.9 on, the <strong>X</strong> in the search box does the same.</p>
@@ -188,7 +190,7 @@ path: /help/
 <img class="shot own" src="/assets/answers.webp" width="759" height="316" alt="A meeting called Team planning that was sent to four people. A mark at each name: Dana Ortiz accepted, Pat Kim declined, Lee Park has not answered, Sam Lee, optional, answered maybe. Below: 1 accepted, 1 maybe, 1 declined, 1 has not answered." loading="lazy" decoding="async">
 <figcaption>Who has answered. Sample calendar.</figcaption>
 </figure>
-<p>To repeat an event, click <strong>Doesn't repeat</strong> beside its times and choose how often. From version 0.2.9 on, <strong>Custom…</strong> at the end of that list sets any repeat: every so many days, weeks, months or years, on the days you choose, and when it ends. If a series has days you changed or deleted, change its date or how it repeats, one at a time.</p>
+<p>To repeat an event, click <strong>Doesn't repeat</strong> beside its times and choose how often. From version 0.2.9 on, <strong>Custom…</strong> at the end of that list sets any repeat: every so many days, weeks, months or years, on the days you choose, and when it ends. If a series has days you changed or deleted, change its date or how it repeats, one at a time. After you change how an Outlook event repeats, days you had deleted from it can come back.</p>
 <figure class="after">
 <img class="shot own" src="/assets/repeat.webp" width="759" height="680" alt="An event called Physical therapy, with a repeat of its own: every 2 weeks, on Tuesday and Thursday, until Friday, June 18, 2027. The words below say the same and name the next four dates." loading="lazy" decoding="async">
 <figcaption>A repeat of your own. Sample calendar.</figcaption>
@@ -203,7 +205,8 @@ path: /help/
 <img class="shot own" src="/assets/calendar-menu.webp" width="738" height="398" alt="A right-click on an event called Team planning in the week: a menu with Open, Copy and Delete." loading="lazy" decoding="async">
 <figcaption>Right-click an event. Sample calendar.</figcaption>
 </figure>
-<p>Moved or changed the wrong event? Press <strong>Ctrl+Z</strong>, and it goes back.</p>
+<p>Moved or changed the wrong event? Press <strong>Ctrl+Z</strong>, and it goes back. In an Outlook calendar, a whole series you moved can't always go back when a day of it was deleted.</p>
+<p>A change made elsewhere to an Outlook.com event more than three months ahead, or more than a month back, can take up to an hour to show. To see it at once, press <strong>F5</strong>; before version 0.2.10, go to your mail first.</p>
 <p>To make a copy of an event, right-click it and choose <strong>Copy</strong>, then right-click an empty place and choose <strong>Paste</strong>. <strong>Ctrl+C</strong> and <strong>Ctrl+V</strong> do the same, or drag the event with <strong>Ctrl</strong> held. The copy has no guests and no online meeting, and it doesn't repeat.</p>
 <p>To make an event from a message, right-click it and choose <strong>Create event from this message…</strong>, or find that under <strong>…</strong> above the open message. The subject becomes the title and the text goes into the notes. Pick the time, then save it. Nobody is invited unless you add them.</p>
 <figure class="after">
